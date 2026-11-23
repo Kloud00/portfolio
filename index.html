@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meesam Moosa – Architecture Portfolio</title>
+<meta name="description" content="Architecture portfolio of Meesam Moosa, BA Architectural Design, The Maldives National University. Six semesters of design work, 2023–2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fff;--ink:#1c1c1c;--body:#3c3c3c;--grey:#878787;--hair:#464646;--line:#d6d6d6;
+  --panel:#eeede9;--dark:#222;
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --gut:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--body);font:300 15px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
+.caps{font-weight:500;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.grey{color:var(--grey)}
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav{display:flex;gap:clamp(16px,3vw,36px)}
+nav a{font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+nav a:hover{text-decoration:none;color:var(--grey)}
+/* cover */
+.cover{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;text-align:center;color:#fff;background:#111 center/cover no-repeat}
+.cover::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+.cover>div{position:relative}
+.cover h1{font-weight:300;font-size:clamp(36px,6vw,78px);line-height:1.1;letter-spacing:.01em}
+.cover .caps{color:#eee;display:block;margin-top:22px}
+.cover .foot{position:absolute;left:0;right:0;bottom:32px;color:#ccc}
+/* titles */
+.sec{padding-top:clamp(72px,10vw,140px)}
+.title{font-weight:300;font-size:clamp(30px,4vw,48px);line-height:1.1;color:var(--ink)}
+.ruled{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:10px 0;font-weight:500;font-size:12px;color:var(--ink);margin-bottom:22px}
+.cols{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);align-items:start}
+.just{text-align:justify;hyphens:auto}
+.just p+p{margin-top:14px}
+/* works */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,72px)}
+.work img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:opacity .25s}
+.work:hover{text-decoration:none}.work:hover img{opacity:.82}
+.work .rw{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--hair);margin-top:18px;padding-top:10px}
+.work b{font-weight:500;font-size:13.5px;color:var(--ink)}
+.work small{display:block;font-size:12px;color:var(--grey)}
+/* tables */
+.tbl{border-top:1px solid var(--hair)}
+.tbl>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.tbl .caps{font-size:9.5px;line-height:2.4}
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(72px,10vw,140px)}
+.about .l{padding:clamp(40px,6vw,80px) var(--gut) clamp(40px,6vw,80px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)))}
+.about .r{background:var(--panel);padding:clamp(40px,6vw,80px) var(--gut)}
+.about h2{margin-bottom:40px}
+.prof{display:grid;grid-template-columns:minmax(140px,.75fr) 1.25fr;gap:28px;margin-top:40px;align-items:end}
+.prof img{filter:grayscale(1)}
+.row{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:9px 0}
+.row strong{display:block;color:var(--ink);font-weight:500}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.three b{display:block;color:var(--ink);font-weight:500}
+.blk{margin-bottom:36px}
+.btn{display:inline-block;margin-top:8px;padding:13px 22px;border:1px solid var(--ink);color:var(--ink);font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+.btn:hover{background:var(--ink);color:#fff;text-decoration:none}
+/* closing + colophon */
+.closing{display:grid;grid-template-columns:1fr 1fr}
+.closing .l{background:var(--panel);padding:clamp(48px,7vw,96px) var(--gut)}
+.themes{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:22px 0;margin-top:18px;font-weight:300;font-size:clamp(18px,2vw,24px);line-height:1.7;color:var(--ink)}
+.closing .r{padding:clamp(48px,7vw,96px) var(--gut)}
+.colo{border-top:1px solid var(--hair);margin-bottom:40px;font-size:13px}
+.colo>div{display:grid;grid-template-columns:36px 1.3fr 1.2fr 1fr 44px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.colo b{font-weight:500;color:var(--ink)}
+/* project page */
+.p-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);padding:clamp(48px,7vw,96px) 0 0;align-items:start}
+.p-head h1{font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:var(--ink);margin:10px 0 36px}
+.p-head .sq{width:100%;aspect-ratio:1/1;object-fit:cover}
+.wide{position:relative}
+.wide img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.wide .tag{position:absolute;left:0;bottom:0;background:var(--dark);color:#fff;padding:clamp(18px,3vw,36px) var(--gut);min-width:min(520px,80%)}
+.wide .tag .caps{color:#bbb}
+.wide .tag h1{font-weight:300;font-size:clamp(26px,3.6vw,46px);line-height:1.15;margin-top:6px}
+.intro{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding-top:clamp(48px,7vw,96px)}
+.block{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding:clamp(56px,7vw,96px) 0 0}
+.block h2{font-weight:500;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);padding-top:6px}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
+.gal figure.w{grid-column:1/-1}
+.gal img{width:100%;background:#fff}
+figcaption{font-size:11.5px;color:var(--grey);margin-top:10px}
+figcaption span{color:var(--ink);font-weight:500;margin-right:10px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(72px,9vw,120px);border-top:1px solid var(--hair)}
+.pn a{padding:26px 0 64px}
+.pn a:last-child{text-align:right}
+.pn a:hover{text-decoration:none}
+.pn b{display:block;font-weight:300;font-size:clamp(20px,2.6vw,30px);color:var(--ink);margin-top:4px}
+.pn a:hover b{color:var(--grey)}
+.note{border-left:1px solid var(--ink);padding:4px 0 4px 16px;margin-top:20px;font-size:13px;color:var(--grey)}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
+@media (max-width:900px){
+  .cols,.about,.closing,.p-head,.intro,.block{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr 1fr}
+  .about .l{padding-left:var(--gut)}
+  .gal{grid-template-columns:1fr}
+  .colo>div{grid-template-columns:30px 1fr 1fr}
+  .colo>div>:nth-child(4),.colo>div>:nth-child(5){display:none}
+}
+@media (max-width:560px){.works,.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="caps" href="#/">Meesam Moosa</a>
+  <nav aria-label="Main">
+    <a href="#/">Work</a>
+    <a href="#/about">About</a>
+    <a href="Meesam_Moosa_CV.pdf" download>CV</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <span>Meesam Moosa · BA Architectural Design, The Maldives National University</span>
+  <span>2023 – 2026</span>
+</div></footer>
+
+<script>
+/* =====================================================================
+   EDIT HERE — all text and images live in PROFILE and PROJECTS below.
+   Images go in images/web/. To add an image to a project, add
+   ["file name without .jpg", "caption", true-if-full-width] to a section.
+   Projects with a "wide" image open with a full-width hero; others use "hero".
+   ===================================================================== */
+const PROFILE = {
+  name: "Meesam Moosa",
+  id: "S082036",
+  email: "mohamedmeesammoosa@gmail.com",
+  phone: "999-4428",
+  address: "Sifco Hiya C, Hulhumalé, Maldives",
+  profile: [
+    "An architecture student dedicated to exploring the different aspects of architecture that inspire and enhance the experiences it creates. Currently pursuing a Bachelor of Arts in Architectural Design at The Maldives National University.",
+    "Excited to continue this journey of exploration, learning and creation as I pursue my passion for design."
+  ],
+  experience: [
+    ["May 2026 —", "Teacher, Maya Learning Center", "English Language and Literature for Grades 6–8."],
+    ["Oct 2022", "Operations Executive, Tekkers Pvt Ltd", "Coordinated event operations across resorts."],
+    ["Apr 2022", "Barista / Server, Coffee Shrub", "Customer service and preparation of beverages."]
+  ],
+  education: [
+    ["B.A. Architectural Design", "The Maldives National University", "Ongoing — 6th semester"],
+    ["A' Level", "Addu High School", ""],
+    ["O' Level", "Seenu Atoll School", ""]
+  ],
+  skills: [["Rhino", "Grasshopper", "AutoCAD"], ["V-Ray", "Enscape", "Photoshop"], ["InDesign", "Affinity", "Model making"]],
+  themes: ["Client-Centred Living.", "Spatial Journeys.", "Wellness at Every Scale.", "Urban Density.", "Island Identity.", "Life on the Lagoon.", "Climate & Comfort.", "Stacked Communities."]
+};
+
+const PROJECTS = [
+  { slug: "the-odyssey", sem: "I", n: "01", year: "2023", title: "The Odyssey", hero: "s1_hero",
+    location: "Malé, Maldives", brief: "Client House Design", type: "Individual project",
+    desc: ["A residential proposal tailored to the spatial and lifestyle requirements of a selected client — professional footballer Cristiano Ronaldo.",
+           "The design explores high-performance living, site-specific orientation and private retreats, balancing expansive public zones with secured private sanctuaries."],
+    sections: [
+      { h: "Concept", t: "The form began as a meteor breaking into fragments. Its shards became a faceted, angular envelope raised on columns, and development sketches trace the move from loose circles to a stilted, crystalline volume that wraps private retreats around open public zones.",
+        imgs: [["s1_form", "Form concept — fragmentation", true], ["s1_dev", "Development sketches", true]] },
+      { h: "Site", t: "A corner plot between Majeedhee Magu and Boduthakurufaanu Magu, facing the artificial beach, with sun and wind from the open water side.",
+        imgs: [["s1_site", "Site analysis", true]] },
+      { h: "Drawings", imgs: [["s1_plans", "Plans and elevations"], ["s1_secaxo", "Sectional isometric — rooftop, gym and living levels"], ["s1_section", "Section with activity"], ["s1_iso", "Isometric"]] }
+    ] },
+  { slug: "harmonious-heights", sem: "II", n: "02", year: "2023", title: "Harmonious Heights", hero: "s2_hero",
+    location: "K. Kaashidhoo, Maldives", brief: "Client House Design", type: "Individual project",
+    desc: ["A designed hideout for the given client, Beyoncé, prioritising serenity, rejuvenation and the choreographed management of stress.",
+           "The project interprets well-being as a spatial journey, using dynamic elements and intentional spatial traversal as a canvas to orchestrate moments of self-care."],
+    sections: [
+      { h: "Concept", t: "Well-being is treated as a journey through the house. A walkable ramp rises over the building to a timber deck and rooftop yoga terrace, while a sunken level holds a stone sauna. Massing iterations combined separate blocks into one continuous ramped form, oriented to the sun path and prevailing winds.",
+        imgs: [["s2_site", "Site analysis — sun path, wind and existing trees", true], ["s2_dev", "Massing development", true]] },
+      { h: "Drawings", imgs: [["s2_plans", "Plans and elevations", true], ["s2_section", "Section", true], ["s2_axo", "Axonometric — ramp, terrace and rooftop yoga"], ["s2_persp", "Perspective — ramp and glass balustrades"]] }
+    ] },
+  { slug: "wayward-connections", sem: "III", n: "03", year: "2025", title: "Wayward Connections", hero: "s3_hero",
+    location: "Maafannu, Malé", brief: "Zero-lot mixed-use", type: "Individual project",
+    desc: ["A macro analysis of Malé identifies key urban challenges in the built environment.",
+           "Focusing on the district of Maafannu, the study explores the interplay between urban form, interior–exterior connections, microclimate controls and building façades to propose targeted spatial interventions that improve urban amenity and quality of life."],
+    sections: [
+      { h: "Concept", t: "Congestion, flood risk and a lack of green relief define Maafannu. On a 15 × 60 ft zero-lot plot, the response is a vertical stack of uses — print shop and garden at the base, café, gym and yoga in the middle, homes on top — each floor easing the stress of dense city life.",
+        imgs: [["s3_concept", "Concept — from overwhelm to release", true], ["s3_site", "Site analysis — Maafannu", true], ["s3_form", "Form derivation", true], ["s3_zoning", "Spatial zoning and structural system", true]] },
+      { h: "Drawings", imgs: [["s3_ground", "Ground floor — print shop and garden"], ["s3_plans", "Upper floors — café, wellness and homes"], ["s3_secaxo", "Sectional axonometric"], ["s3_longsec", "Long section"], ["s3_facade", "Green façade", true]] }
+    ] },
+  { slug: "sensory-tapestry", sem: "IV", n: "04", year: "2025", title: "Sensory Tapestry", hero: "s4_hero", wide: "s4_wide",
+    location: "N. Kendhikulhudhoo", brief: "Homestay guesthouse", type: "Individual project",
+    desc: ["In a tourism culture that prioritises speed over depth, visitors rarely stop long enough to absorb a place. This homestay asks guests to slow down, engage and connect — the building is conceived as a microcosm of the island.",
+           "The lower ground floor introduces its cultural and historical layers, the upper floor its natural qualities, and a courtyard and shared open kitchen carry the communal spirit of island life."],
+    sections: [
+      { h: "Concept", t: "Research into localism and community-based tourism led to a homestay shared between guests and hosts. Touchstone maquettes explored filtered views and enclosure; massing and programming models tested how floors interact, and a concave roof emerged to catch the sea breeze and shade the courtyard.",
+        imgs: [["s4_site", "Site model"], ["s4_radius", "500 m radius site plan"], ["s4_formder", "Form derivation", true], ["s4_model_touch", "Touchstone maquette"], ["s4_model_roof", "Mock model — roof shape"], ["s4_model_final", "Final concept model", true]] },
+      { h: "Drawings", imgs: [["s4_plan_g", "Ground floor"], ["s4_plan_1", "First floor"], ["s4_elev_f", "Front elevation"], ["s4_plan_r", "Roof plan"], ["s4_section", "Front section", true], ["s4_sidesec", "Side section"], ["s4_street", "View from the street"], ["s4_exploded", "Exploded isometric structure", true]] },
+      { h: "Final Model", imgs: [["s4_model_1", "Final model"], ["s4_model_2", "Final model — courtyard"]] }
+    ] },
+  { slug: "open-by-design", sem: "V", n: "05", year: "2026", title: "Open By Design", hero: "s5_hero", wide: "s5_wide",
+    location: "Guraidhoo lagoon", brief: "Floating settlement", type: "Individual project",
+    desc: ["The murals on Guraidhoo’s older houses were painted because someone had something to say and a wall in front of them. That impulse has not disappeared — it has been passed over by the pace of work, pre-made goods and homes with no space for expression.",
+           "This floating settlement organises domestic space so that making and living are the same activity. The lagoon makes this possible."],
+    sections: [
+      { h: "Concept", t: "Each dwelling sits on its own hull, organised into clusters of residential, mixed-use and communal units. Studios open to the deck, kitchen walls drop outward for cooking and gathering, and living rooms open their back walls so neighbouring units share a backdrop for the evening.",
+        imgs: [["s5_continuity", "Concept — continuity"], ["s5_systems", "Design systems"], ["s5_masterplan", "Masterplan", true], ["s5_sitemap", "Site — Guraidhoo"], ["s5_zoning", "Masterplan zoning"], ["s5_cluster_model", "Cluster model"], ["s5_models", "Cluster scale model"], ["s5_prototype", "Dwelling prototype"]] },
+      { h: "Drawings", imgs: [["s5_section", "Sectional perspective", true], ["s5_exploded", "Exploded pictorial"], ["s5_ventilation", "Cross-ventilation"], ["s5_interior", "Shared dining and studio"], ["s5_bedroom", "Bedroom with folding wall"], ["s5_lagoon", "Cluster on the lagoon", true]] }
+    ] },
+  { slug: "semester-six", sem: "VI", n: "06", year: "2026", title: "[Project Title]", hero: "s6_hero", wide: "s6_wide",
+    location: "[Site location]", brief: "High-density mixed housing", type: "[Individual / Group]",
+    note: "Work in progress — this project is being finalised.",
+    desc: ["The exterior holds a disciplined structural grid that answers the scale of its surroundings, yet the massing dissolves into stepped terraces, open-air sky pockets and timber louvres that filter the sun and draw the ocean breeze deep inside.",
+           "The flat floor plate is replaced by two-storey interlocking modules wrapped around planted double-height voids — high-density living that is massive in scale, yet light and open."],
+    sections: [
+      { h: "Concept", t: "A solid, intimidating mass is dissected into a grid of units, then hollowed out for porosity and softened with planting. Five rounds of feedback refined the form, structure, ventilation and privacy.",
+        imgs: [["s6_massing", "Massing strategy"], ["s6_formdev", "Form development"], ["s6_wind", "Wind flow through the stepped massing", true], ["s6_cores", "Circulation and cores", true]] },
+      { h: "Drawings", imgs: [["s6_plan_g", "Ground floor, 1:250"], ["s6_plan_t", "Typical residential floor, 1:250"], ["s6_structure", "Structural system"], ["s6_units", "Unit types A–D"], ["s6_front", "Front view", true], ["s6_aerial", "Aerial view"], ["s6_interior", "Open ground floor"], ["s6_terrace", "West terrace", true]] }
+    ] }
+];
+/* =========================== END EDIT =========================== */
+
+const app = document.getElementById("app");
+const src = n => `images/web/${n}.jpg`;
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const metaTable = p => `<div class="tbl">
+  <div><span class="caps">Year</span><span>${p.year} · Semester ${p.sem}</span></div>
+  <div><span class="caps">Location</span><span>${esc(p.location)}</span></div>
+  <div><span class="caps">Brief</span><span>${esc(p.brief)}</span></div>
+  <div><span class="caps">Type</span><span>${esc(p.type)}</span></div></div>`;
+
+function home() {
+  const P = PROFILE;
+  return `
+  <section class="cover" style="background-image:url('${src("cover_dark")}')"><div>
+    <h1>Architecture Portfolio</h1>
+    <span class="caps">${P.name} &nbsp;·&nbsp; ${P.id}</span>
+  </div><span class="caps foot">BA Architectural Design &nbsp;·&nbsp; 2023 — 2026</span></section>
+
+  <section class="sec wrap" id="work">
+    <div class="cols"><h2 class="title">Selected Works</h2>
+      <div><div class="ruled">Foreword.</div><p class="just">Six semesters of design work, arranged in the order it was made: from client-centred houses, through dense urban mixed-use and an island homestay, to a floating lagoon settlement and high-density housing.</p></div></div>
+    <div class="works">
+      ${PROJECTS.map(p => `<a class="work" href="#/${p.slug}">
+        <img src="${src(p.hero)}" alt="${esc(p.title)}" loading="lazy">
+        <div class="rw"><b>${p.n}&nbsp;&nbsp; ${esc(p.title)}</b><small>Semester ${p.sem} · ${p.year}</small></div></a>`).join("")}
+    </div>
+  </section>
+  ${aboutBlock()}
+  <section class="closing">
+    <div class="l"><span class="caps grey">Themes</span><div class="themes">${P.themes.join("<br>")}</div></div>
+    <div class="r"><h2 class="title" style="margin-bottom:36px">Colophon</h2>
+      <div class="ruled">Projects.</div>
+      <div class="colo">${PROJECTS.map(p => `<div><span class="grey">${p.n}</span><a href="#/${p.slug}"><b>${esc(p.title)}</b></a><span>${esc(p.brief)}</span><span>${esc(p.location)}</span><span class="grey">${p.year}</span></div>`).join("")}</div>
+      <div class="ruled">Contact.</div>
+      <div class="tbl">
+        <div><span class="caps">Email</span><a href="mailto:${P.email}">${P.email}</a></div>
+        <div><span class="caps">Phone</span><span>${P.phone}</span></div>
+        <div><span class="caps">CV</span><a href="Meesam_Moosa_CV.pdf" download>Download (PDF)</a></div>
+      </div>
+    </div>
+  </section>`;
+}
+function aboutBlock() {
+  const P = PROFILE;
+  return `<section class="about" id="about">
+    <div class="l">
+      <h2 class="title">About</h2>
+      <div class="ruled">Profile.</div>
+      <div class="just">${P.profile.map(t => `<p>${t}</p>`).join("")}</div>
+      <div class="prof"><img src="${src("profile")}" alt="Portrait of ${P.name}">
+        <div class="tbl">
+          <div><span class="caps">Name</span><span>${P.name}</span></div>
+          <div><span class="caps">Email</span><a href="mailto:${P.email}">${P.email}</a></div>
+          <div><span class="caps">Phone</span><span>${P.phone}</span></div>
+          <div><span class="caps">Address</span><span>${P.address}</span></div></div></div>
+    </div>
+    <div class="r">
+      <div class="blk"><div class="ruled">Experience.</div>
+        ${P.experience.map(([d, r, x]) => `<div class="row"><span>${d}</span><div><strong>${r}</strong>${x}</div></div>`).join("")}</div>
+      <div class="blk"><div class="ruled">Education.</div><div class="three">
+        ${P.education.map(([a, b, c]) => `<div><b>${a}</b>${b}<br><span class="grey">${c}</span></div>`).join("")}</div></div>
+      <div class="blk"><div class="ruled">Skills.</div><div class="three">
+        ${P.skills.map(l => `<div>${l.join("<br>")}</div>`).join("")}</div></div>
+      <a class="btn" href="Meesam_Moosa_CV.pdf" download>Download CV (PDF)</a>
+    </div>
+  </section>`;
+}
+function project(i) {
+  const p = PROJECTS[i], prev = PROJECTS[i - 1], next = PROJECTS[i + 1];
+  let f = 0;
+  const fig = ([n, c, wide]) => `<figure${wide ? ' class="w"' : ""}><img src="${src(n)}" alt="${esc(c)}" loading="lazy"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
+  const text = `<div><div class="ruled">Description.</div><div class="just">${p.desc.map(t => `<p>${t}</p>`).join("")}</div>
+      ${p.note ? `<p class="note">${p.note}</p>` : ""}</div>`;
+  const head = p.wide
+    ? `<div class="wide"><img src="${src(p.wide)}" alt="${esc(p.title)}"><div class="tag"><span class="caps">Semester ${p.sem} · ${p.year}</span><h1>${esc(p.title)}</h1></div></div>
+       <div class="wrap"><div class="intro"><div>${metaTable(p)}</div>${text}</div>`
+    : `<div class="wrap"><div class="p-head"><div><span class="caps grey">Semester ${p.sem}</span><h1>${esc(p.title)}</h1>${text}<div style="margin-top:36px">${metaTable(p)}</div></div>
+       <img class="sq" src="${src(p.hero)}" alt="${esc(p.title)}"></div>`;
+  return `${head}
+      ${p.sections.map(s => `<section class="block"><h2>${s.h}</h2><div>${s.t ? `<p class="just">${s.t}</p>` : ""}</div></section>
+        <div class="gal">${s.imgs.map(fig).join("")}</div>`).join("")}
+      <div class="pn">
+        ${prev ? `<a href="#/${prev.slug}"><span class="caps grey">&larr; Semester ${prev.sem}</span><b>${esc(prev.title)}</b></a>` : `<a href="#/"><span class="caps grey">&larr; Back</span><b>Selected Works</b></a>`}
+        ${next ? `<a href="#/${next.slug}"><span class="caps grey">Semester ${next.sem} &rarr;</span><b>${esc(next.title)}</b></a>` : `<a href="#/about"><span class="caps grey">Next &rarr;</span><b>About</b></a>`}
+      </div>
+    </div>`;
+}
+function route() {
+  const key = location.hash.replace(/^#\/?/, "");
+  const i = PROJECTS.findIndex(p => p.slug === key);
+  app.innerHTML = i >= 0 ? project(i) : home();
+  document.title = (i >= 0 ? PROJECTS[i].title + " – " : "") + PROFILE.name + " – Architecture Portfolio";
+  if (key === "about") document.getElementById("about").scrollIntoView(); else window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
