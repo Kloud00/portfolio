@@ -92,8 +92,7 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .block h2{font-weight:500;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);padding-top:6px}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
 .gal figure.w{grid-column:1/-1}
-.gal figure.m{grid-column:1/-1}
-.gal figure.m img{max-width:860px}
+.gal figure.m{grid-column:1/-1;justify-self:center;width:100%;max-width:900px}
 .gal img{width:100%;background:#fff}
 figcaption{font-size:11.5px;color:var(--grey);margin-top:10px}
 figcaption span{color:var(--ink);font-weight:500;margin-right:10px}
@@ -190,20 +189,20 @@ const PROJECTS = [
            "Focusing on the district of Maafannu, the study explores the interplay between urban form, interior–exterior connections, microclimate controls and building façades to propose targeted spatial interventions that improve urban amenity and quality of life."],
     sections: [
       { h: "Concept", t: "Congestion, flood risk and a lack of green relief define Maafannu. On a 15 × 60 ft zero-lot plot, the response is a vertical stack of uses — print shop and garden at the base, café, gym and yoga in the middle, homes on top — each floor easing the stress of dense city life.",
-        imgs: [["s3_concept", "Concept — from overwhelm to release", true], ["s3_site", "Site analysis — Maafannu", true], ["s3_form", "Form derivation", true], ["s3_zoning", "Spatial zoning and structural system", true]] },
-      { h: "Drawings", imgs: [["s3_ground", "Ground floor — print shop and garden"], ["s3_plans", "Upper floors — café, wellness and homes"], ["s3_secaxo", "Sectional axonometric"], ["s3_longsec", "Long section"], ["s3_facade", "Green façade", true]] }
+        imgs: [["s3_concept", "Concept — from overwhelm to release", true],["s3_form", "Form derivation", true], ["s3_zoning", "Spatial zoning and structural system", true]] },
+      { h: "Drawings", imgs: [["s3_ground", "Ground floor — print shop and garden"], ["s3_plans", "Upper floors — café, wellness and homes"], ["s3_secaxo", "Sectional axonometric"], ["s3_longsec", "Long section"], ["s3_axoelev", "Axonometric elevation"]] }
     ] },
-  { slug: "sensory-tapestry", sem: "IV", n: "04", year: "2025", title: "Sensory Tapestry", hero: "s4_hero", wide: "s4_wide",
+  { slug: "sensory-tapestry", sem: "IV", n: "04", year: "2025", title: "Sensory Tapestry", hero: "s4_hero", wide: "s4_cover",
     location: "N. Kendhikulhudhoo", brief: "Homestay guesthouse", type: "Individual project",
     desc: ["In a tourism culture that prioritises speed over depth, visitors rarely stop long enough to absorb a place. This homestay asks guests to slow down, engage and connect — the building is conceived as a microcosm of the island.",
            "The lower ground floor introduces its cultural and historical layers, the upper floor its natural qualities, and a courtyard and shared open kitchen carry the communal spirit of island life."],
     sections: [
       { h: "Concept", t: "Research into localism and community-based tourism led to a homestay shared between guests and hosts. Touchstone maquettes explored filtered views and enclosure; massing and programming models tested how floors interact, and a concave roof emerged to catch the sea breeze and shade the courtyard.",
-        imgs: [["s4_site", "Site model"], ["s4_radius", "500 m radius site plan"], ["s4_formder", "Form derivation", true], ["s4_model_touch", "Touchstone maquette"], ["s4_model_roof", "Mock model — roof shape"], ["s4_model_final", "Final concept model", true]] },
-      { h: "Drawings", imgs: [["s4_plan_g", "Ground floor"], ["s4_plan_1", "First floor"], ["s4_elev_f", "Front elevation"], ["s4_plan_r", "Roof plan"], ["s4_section", "Front section", true], ["s4_sidesec", "Side section"], ["s4_street", "View from the street"], ["s4_exploded", "Exploded isometric structure", true]] },
+        imgs: [["s4_site", "Site model"], ["s4_radius", "500 m radius site plan"], ["s4_formder", "Form derivation", true], ["s4_model_touch", "Touchstone maquette"], ["s4_model_roof", "Mock model — roof shape"], ["s4_model_final", "Development model", true]] },
+      { h: "Drawings", imgs: [["s4_plan_g", "Ground floor"], ["s4_plan_1", "First floor"], ["s4_elev_f", "Front elevation"], ["s4_plan_r", "Roof plan"], ["s4_sec_a", "Section through the guest rooms — sea breeze moving through every room", true], ["s4_sec_b", "Sectional perspective — the concave roof and courtyard life"], ["s4_street2", "Arriving from the street"], ["s4_courtyard", "The shared courtyard kitchen and dining", "m"], ["s4_exploded", "Exploded isometric structure", true]] },
       { h: "Final Model", imgs: [["s4_model_1", "Final model"], ["s4_model_2", "Final model — courtyard"]] }
     ] },
-  { slug: "open-by-design", sem: "V", n: "05", year: "2026", title: "Open By Design", hero: "s5_hero", wide: "s5_wide",
+  { slug: "open-by-design", sem: "V", n: "05", year: "2026", title: "Open By Design", hero: "s5_hero", wide: "s5_cover",
     location: "Guraidhoo lagoon", brief: "Floating settlement", type: "Individual project",
     desc: ["The murals on Guraidhoo’s older houses were painted because someone had something to say and a wall in front of them. That impulse has not disappeared — it has been passed over by the pace of work, pre-made goods and homes with no space for expression.",
            "This floating settlement organises domestic space so that making and living are the same activity. The lagoon makes this possible."],
@@ -212,13 +211,13 @@ const PROJECTS = [
         imgs: [["s5_continuity", "Concept — continuity"], ["s5_systems", "Design systems"], ["s5_masterplan", "Masterplan", true], ["s5_sitemap", "Site — Guraidhoo"], ["s5_zoning", "Masterplan zoning"], ["s5_cluster_model", "Cluster model"], ["s5_models", "Cluster scale model"], ["s5_prototype", "Dwelling prototype"]] },
       { h: "Drawings", imgs: [["s5_section", "Sectional perspective", true], ["s5_exploded", "Exploded pictorial"], ["s5_ventilation", "Cross-ventilation"], ["s5_interior", "Shared dining and studio"], ["s5_bedroom", "Bedroom with folding wall"], ["s5_lagoon", "Cluster on the lagoon", true]] }
     ] },
-  { slug: "dichotomy", sem: "VI", n: "06", year: "2026", title: "Dichotomy", hero: "s6_hero", wide: "s6_wide",
+  { slug: "dichotomy", sem: "VI", n: "06", year: "2026", title: "Dichotomy", hero: "s6_hero", wide: "s6_cover",
     location: "Hiyaa Vehi, Hulhumalé", brief: "High-density mixed housing", type: "Individual building, group masterplan",
     desc: ["Design high-density mixed housing within the Hiyaa Vehi group masterplan in Hulhumalé: temporary homes for students alongside permanent family homes, with a public floor that helps pay for them.",
            "The tower answers the immense scale of its surroundings with a disciplined grid, but refuses to stand as a solid wall. Five timber-clad bars hang from heavy concrete cores, pulled apart so the mass dissolves into stepped terraces, sky pockets and shaded walkways. The result is high-density living that does not feel heavy, but light and open in everything it holds."],
     sections: [
       { h: "Context", t: "A 12 ha group masterplan of five capstone buildings around a central park, mosque and recreation spaces. Large towers surround the plot, so the building must match their density without becoming another solid wall. Masterplan guidelines set height stepping, a car-free ground, open space, mixed use, flood resilience, access and fire safety.",
-        imgs: [["s6_site", "Roof plan and contextual site plan", true], ["s6_mp", "Hiyaa Vehi group masterplan, 12 ha", "m"], ["s6_aerialgl", "Aerial context and masterplan response — how the building meets each guideline", true]] },
+        imgs: [["s6_aerialgl", "Aerial context and masterplan response — how the building meets each guideline", true], ["s6_mp", "Hiyaa Vehi group masterplan, 12 ha"], ["s6_site", "Roof plan and contextual site plan"]] },
       { h: "Concept", t: "A solid, intimidating mass is dissected into a grid of units, then hollowed out for porosity and softened with planting from the surrounding context. Atlantis The Royal inspired the staggered bars; the Rietveld Schröder House the split between fixed and moveable walls that lets units be combined as families grow. Five rounds of crit feedback refined form, structure, ventilation and privacy.",
         imgs: [["s6_parti", "Parti — from solid mass to porous stack"], ["s6_evo", "Form evolution"], ["s6_prec", "Precedents — Atlantis The Royal, Rietveld Schröder House", "m"]] },
       { h: "Programme & Living", t: "10 levels, 98 homes: open ground, a public first floor and eight residential floors. 49 temporary homes for students sit low; 49 permanent family homes sit high. About 368–466 residents typically, up to 706 at most. Commercial rent from the first-floor café and shops covers the whole student discount (114%); a 2% premium on permanent rents builds a maintenance and vacancy reserve.",
