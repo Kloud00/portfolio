@@ -92,6 +92,8 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .block h2{font-weight:500;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);padding-top:6px}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
 .gal figure.w{grid-column:1/-1}
+.gal figure.m{grid-column:1/-1}
+.gal figure.m img{max-width:860px}
 .gal img{width:100%;background:#fff}
 figcaption{font-size:11.5px;color:var(--grey);margin-top:10px}
 figcaption span{color:var(--ink);font-weight:500;margin-right:10px}
@@ -210,15 +212,22 @@ const PROJECTS = [
         imgs: [["s5_continuity", "Concept — continuity"], ["s5_systems", "Design systems"], ["s5_masterplan", "Masterplan", true], ["s5_sitemap", "Site — Guraidhoo"], ["s5_zoning", "Masterplan zoning"], ["s5_cluster_model", "Cluster model"], ["s5_models", "Cluster scale model"], ["s5_prototype", "Dwelling prototype"]] },
       { h: "Drawings", imgs: [["s5_section", "Sectional perspective", true], ["s5_exploded", "Exploded pictorial"], ["s5_ventilation", "Cross-ventilation"], ["s5_interior", "Shared dining and studio"], ["s5_bedroom", "Bedroom with folding wall"], ["s5_lagoon", "Cluster on the lagoon", true]] }
     ] },
-  { slug: "semester-six", sem: "VI", n: "06", year: "2026", title: "[Project Title]", hero: "s6_hero", wide: "s6_wide",
-    location: "[Site location]", brief: "High-density mixed housing", type: "[Individual / Group]",
-    note: "Work in progress — this project is being finalised.",
-    desc: ["The exterior holds a disciplined structural grid that answers the scale of its surroundings, yet the massing dissolves into stepped terraces, open-air sky pockets and timber louvres that filter the sun and draw the ocean breeze deep inside.",
-           "The flat floor plate is replaced by two-storey interlocking modules wrapped around planted double-height voids — high-density living that is massive in scale, yet light and open."],
+  { slug: "dichotomy", sem: "VI", n: "06", year: "2026", title: "Dichotomy", hero: "s6_hero", wide: "s6_wide",
+    location: "Hiyaa Vehi, Hulhumalé", brief: "High-density mixed housing", type: "Individual building, group masterplan",
+    desc: ["Design high-density mixed housing within the Hiyaa Vehi group masterplan in Hulhumalé: temporary homes for students alongside permanent family homes, with a public floor that helps pay for them.",
+           "The tower answers the immense scale of its surroundings with a disciplined grid, but refuses to stand as a solid wall. Five timber-clad bars hang from heavy concrete cores, pulled apart so the mass dissolves into stepped terraces, sky pockets and shaded walkways. The result is high-density living that does not feel heavy, but light and open in everything it holds."],
     sections: [
-      { h: "Concept", t: "A solid, intimidating mass is dissected into a grid of units, then hollowed out for porosity and softened with planting. Five rounds of feedback refined the form, structure, ventilation and privacy.",
-        imgs: [["s6_massing", "Massing strategy"], ["s6_formdev", "Form development"], ["s6_wind", "Wind flow through the stepped massing", true], ["s6_cores", "Circulation and cores", true]] },
-      { h: "Drawings", imgs: [["s6_plan_g", "Ground floor, 1:250"], ["s6_plan_t", "Typical residential floor, 1:250"], ["s6_structure", "Structural system"], ["s6_units", "Unit types A–D"], ["s6_front", "Front view", true], ["s6_aerial", "Aerial view"], ["s6_interior", "Open ground floor"], ["s6_terrace", "West terrace", true]] }
+      { h: "Context", t: "A 12 ha group masterplan of five capstone buildings around a central park, mosque and recreation spaces. Large towers surround the plot, so the building must match their density without becoming another solid wall. Masterplan guidelines set height stepping, a car-free ground, open space, mixed use, flood resilience, access and fire safety.",
+        imgs: [["s6_site", "Roof plan and contextual site plan", true], ["s6_mp", "Hiyaa Vehi group masterplan, 12 ha", "m"], ["s6_aerialgl", "Aerial context and masterplan response — how the building meets each guideline", true]] },
+      { h: "Concept", t: "A solid, intimidating mass is dissected into a grid of units, then hollowed out for porosity and softened with planting from the surrounding context. Atlantis The Royal inspired the staggered bars; the Rietveld Schröder House the split between fixed and moveable walls that lets units be combined as families grow. Five rounds of crit feedback refined form, structure, ventilation and privacy.",
+        imgs: [["s6_parti", "Parti — from solid mass to porous stack"], ["s6_evo", "Form evolution"], ["s6_prec", "Precedents — Atlantis The Royal, Rietveld Schröder House", "m"]] },
+      { h: "Programme & Living", t: "10 levels, 98 homes: open ground, a public first floor and eight residential floors. 49 temporary homes for students sit low; 49 permanent family homes sit high. About 368–466 residents typically, up to 706 at most. Commercial rent from the first-floor café and shops covers the whole student discount (114%); a 2% premium on permanent rents builds a maintenance and vacancy reserve.",
+        imgs: [["s6_prog", "Homes, terraces and areas by level"], ["s6_unitsd", "Unit types"], ["s6_sub", "Subsidisation strategy", "m"]] },
+      { h: "Structure & Climate", t: "Timber-fin screens give the walkways privacy and shade while letting the breeze through, and a two-lane ramp gives a step-free route to the public floor. Horizontal cuts and stepped floors bring sunlight down to the inner façades, while the angled masses funnel the breeze through a central gap and shelter the south-west side.",
+        imgs: [["s6_det", "Details — privacy façade with gateways, stair and ramp", "m"], ["s6_tech", "Exploded structural system"], ["s6_solar", "Solar study"], ["s6_vent", "Ventilation study — Venturi gap and sheltered pockets", "m"]] },
+      { h: "Plans & Section", imgs: [["s6_p0", "Ground floor plan", "m"], ["s6_p1", "First floor plan", "m"], ["s6_p2", "2nd floor plan", "m"], ["s6_secp", "Rendered sectional perspective", true], ["s6_secs", "Close-up sections A · B · C", true]] },
+      { h: "Resolution", t: "From the shaded open ground floor to the busy first floor of café, shops and library, then up through eight floors of timber homes hung from concrete cores. Sky pockets slice through the stack, bringing sea breeze, sunlight and outdoor space within a few steps of every door.",
+        imgs: [["s6_road", "Road side elevation showing the concrete cores and stacked timber bars", true], ["s6_walk", "Open-air walkways and shared terraces between the bars, looking out to sea"], ["s6_home", "Inside a home: the dining space opens onto a private terrace"]] }
     ] }
 ];
 /* =========================== END EDIT =========================== */
@@ -292,7 +301,7 @@ function aboutBlock() {
 function project(i) {
   const p = PROJECTS[i], prev = PROJECTS[i - 1], next = PROJECTS[i + 1];
   let f = 0;
-  const fig = ([n, c, wide]) => `<figure${wide ? ' class="w"' : ""}><img src="${src(n)}" alt="${esc(c)}" loading="lazy"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
+  const fig = ([n, c, wide]) => `<figure${wide === "m" ? ' class="m"' : wide ? ' class="w"' : ""}><img src="${src(n)}" alt="${esc(c)}" loading="lazy"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
   const text = `<div><div class="ruled">Description.</div><div class="just">${p.desc.map(t => `<p>${t}</p>`).join("")}</div>
       ${p.note ? `<p class="note">${p.note}</p>` : ""}</div>`;
   const head = p.wide
