@@ -63,7 +63,7 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .about h2{margin-bottom:40px}
 .prof{display:grid;grid-template-columns:minmax(140px,.75fr) 1.25fr;gap:28px;margin-top:40px;align-items:end}
 .prof img{filter:grayscale(1)}
-.row{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:9px 0}
+.row{display:grid;grid-template-columns:176px 1fr;gap:16px;padding:9px 0}
 .row strong{display:block;color:var(--ink);font-weight:500}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .three b{display:block;color:var(--ink);font-weight:500}
@@ -140,23 +140,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
    ===================================================================== */
 const PROFILE = {
   name: "Meesam Moosa",
-  id: "S082036",
+  role: "Architecture Graduate",
   email: "mohamedmeesammoosa@gmail.com",
-  phone: "999-4428",
+  phone: "+960 999 3428 / +960 943 1077",
   address: "Sifco Hiya C, Hulhumalé, Maldives",
   profile: [
-    "An architecture student dedicated to exploring the different aspects of architecture that inspire and enhance the experiences it creates. Currently pursuing a Bachelor of Arts in Architectural Design at The Maldives National University.",
+    "An architecture graduate dedicated to exploring the different aspects of architecture that inspire and enhance the experiences it creates.",
     "Excited to continue this journey of exploration, learning and creation as I pursue my passion for design."
   ],
   experience: [
-    ["May 2026 —", "Teacher, Maya Learning Center", "English Language and Literature for Grades 6–8."],
-    ["Oct 2022", "Operations Executive, Tekkers Pvt Ltd", "Coordinated event operations across resorts."],
-    ["Apr 2022", "Barista / Server, Coffee Shrub", "Customer service and preparation of beverages."]
+    ["May 2026 — Present", "Teacher, Maya Learning Center", "– Teach English Language and Literature for Grades 6–8.<br>– Manage day-to-day pacing, assignments and student feedback."],
+    ["Oct 2022 — Jan 2023", "Operations Executive, Tekkers Pvt Ltd", "– Coordinated on-the-ground event operations and logistics across resort venues.<br>– Supported public relations and vendor and partner communication."],
+    ["Apr 2022 — Oct 2022", "Barista / Server, Coffee Shrub", "– Prepared beverages and served guests in a fast-paced hospitality environment.<br>– Handled front-of-house orders, pacing and customer requests."]
   ],
   education: [
-    ["B.A. Architectural Design", "The Maldives National University", "Ongoing — 6th semester"],
-    ["A' Level", "Addu High School", ""],
-    ["O' Level", "Seenu Atoll School", ""]
+    ["O' Level", "Seenu Atoll School", "2016 — 2018"],
+    ["A' Level", "Addu High School", "2020 — 2022"],
+    ["B.A. Architectural Design", "The Maldives National University", "2023 — 2026"]
   ],
   skills: [["Rhino", "Grasshopper", "AutoCAD"], ["V-Ray", "Enscape", "Photoshop"], ["InDesign", "Affinity", "Model making"]],
   themes: ["Client-Centred Living.", "Spatial Journeys.", "Wellness at Every Scale.", "Urban Density.", "Island Identity.", "Life on the Lagoon.", "Climate & Comfort.", "Stacked Communities."]
@@ -245,7 +245,7 @@ function home() {
   return `
   <section class="cover" style="background-image:url('${src("cover_dark")}')"><div>
     <h1>Architecture Portfolio</h1>
-    <span class="caps">${P.name} &nbsp;·&nbsp; ${P.id}</span>
+    <span class="caps">${P.name} &nbsp;·&nbsp; ${P.role}</span>
   </div><span class="caps foot">BA Architectural Design &nbsp;·&nbsp; 2023 — 2026</span></section>
 
   <section class="sec wrap" id="work">
