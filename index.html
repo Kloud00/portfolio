@@ -27,7 +27,15 @@ body{color:var(--body);font:400 15px/1.75 var(--sans);font-variant-numeric:tabul
 .sky,.sky>*{position:fixed;inset:0;pointer-events:none}
 .sky{z-index:-2;height:100lvh;overflow:hidden;contain:strict;background:linear-gradient(200deg,#faf8f4,#cfc7ba)}
 .sky>*{position:absolute}
-.sky canvas{inset:auto;border-radius:0;will-change:translate,scale}
+.sky canvas{position:absolute;inset:auto;border-radius:0;will-change:translate,scale}
+.sky .push,.sky .follow{will-change:translate}
+/* a wide haze that gathers under the mouse, and the ring a click or tap sends out */
+.sky .follow{inset:auto;left:-45vmax;top:-45vmax;width:90vmax;height:90vmax;opacity:0;transition:opacity 1.2s linear;background:radial-gradient(closest-side,rgba(255,252,246,.5),rgba(255,252,246,.32) 30%,rgba(255,252,246,.1) 65%,rgba(255,252,246,0))}
+.sky.near .follow{opacity:1}
+.sky .ring{inset:auto;width:90vmax;height:90vmax;margin:-45vmax;background:radial-gradient(closest-side,rgba(255,252,246,0) 48%,rgba(255,252,246,.6) 68%,rgba(74,64,53,.2) 82%,rgba(74,64,53,0))}
+/* film grain: flickers like film on the opening screen, still behind text */
+.sky .grain{inset:-230px}
+.home:not(.read):not(.still) .grain{animation:m-grain 1.2s steps(1) infinite}
 .sky .glow{background:radial-gradient(48% 54% at 50% 50%,rgba(250,249,247,.96) 34%,rgba(250,249,247,0))}
 .sky .veil{background:#f2efe9;opacity:.8}
 .read .grain{opacity:.5}
@@ -198,12 +206,16 @@ nav a:active,header a.pill:active,.tbl .links a:active{opacity:.55}
 .frame{overflow:hidden}
 .wait{opacity:0}
 @media print{.wait{opacity:1}}
+@keyframes m-grain{0%{translate:0 0}12%{translate:-90px 60px}25%{translate:70px -110px}37%{translate:-40px -70px}50%{translate:120px 90px}62%{translate:-130px 20px}75%{translate:50px 130px}87%{translate:-70px -140px}}
+@keyframes m-sink{to{transform:translateY(-12vh)}}
 @keyframes m-drop{40%{translate:0 5px}}
-@keyframes m-away{to{opacity:.1;scale:.93}}
-@keyframes m-lag{to{translate:0 14%}}
+@keyframes m-away{to{opacity:.2;scale:.95}}
+@keyframes m-lag{to{translate:0 10%}}
 @keyframes m-line{from{scale:0 1}}
-/* tied to the scroll itself, where the browser can: the orbit recedes, the opening picture lags, a line shows progress */
+/* tied to the scroll itself, where the browser can: the gradients drift at two depths, the orbit recedes, the opening picture lags, a line shows progress */
 @supports (animation-timeline:view()) and (animation-range:exit){
+  .push{animation:m-sink linear both;animation-timeline:scroll(root)}
+  .push:nth-child(even){animation-direction:reverse}
   .orbit{animation:m-away linear both;animation-timeline:--work;animation-range:exit 5% exit 90%}
   #work{view-timeline:--work}
   .wide{view-timeline:--wide}
@@ -255,7 +267,7 @@ header{view-transition-name:bar}
     <a href="Meesam_Moosa_CV.pdf" download>CV</a>
   </nav>
 </div></header>
-<div class="sky" aria-hidden="true"><div class="glow"></div><div class="veil"></div><div class="grain"></div></div>
+<div class="sky" aria-hidden="true"><div class="glow"></div><div class="veil"></div><div class="follow"></div><div class="grain"></div></div>
 <div id="page">
 <main id="app"></main>
 <footer><div class="wrap">
@@ -412,7 +424,7 @@ function home() {
   return `
   <section id="work">
     <div class="orbit"><svg aria-hidden="true"></svg>
-      <div class="sun"><h1>${P.name.split(" ").map(w => `<span>${w}</span>`).join(" ")}</h1><div class="now"></div></div>
+      <div class="sun"><h1><span>Portfolio</span></h1><div class="now"></div></div>
       ${PROJECTS.map((p, i) => `<a class="planet" href="#/${p.slug}" aria-label="${esc(p.title)}, Semester ${p.sem}, ${p.year}"><i class="hit"></i><i class="hero" style="background-position:${i * 20}% 0"></i>${Array.from({ length: p.moons }, (_, j) => `<i class="moon" style="background-position:${i * 20}% ${(j + 1) * 25}%"></i>`).join("")}<em aria-hidden="true">${esc(p.title)}</em></a>`).join("")}
     </div>
     <div class="views"><button type="button" class="play">Pause</button></div>
@@ -483,7 +495,7 @@ const drift = (() => {
     for (let i = 0; i <= 16; i++) fill.addColorStop(i / 16, `rgba(${rgb},${power * (.5 + .5 * Math.cos(Math.PI * i / 16))})`);
     g.fillStyle = fill; g.fillRect(0, 0, n, n);
     Object.assign(c.style, { width: size + "vmax", height: size + "vmax", left: `calc(${x}% - ${size / 2}vmax)`, top: `calc(${y}% - ${size / 2}vmax)` });
-    sky.insertBefore(c, sky.querySelector(".glow"));
+    const push = document.createElement("div"); push.className = "push"; push.append(c); sky.insertBefore(push, sky.querySelector(".glow"));
     return loop(c, seconds, 48, t => { const a = (t + start) * TAU; return { translate: `${(dx * Math.sin(a)).toFixed(2)}vw ${(dy * Math.sin(a + 1.2 + .5 * Math.sin(a))).toFixed(2)}vh`, scale: (1 + .16 * Math.sin(a + 2)).toFixed(3) }; });
   });
   const c = document.createElement("canvas"), g = c.getContext("2d"), n = c.width = c.height = 256, px = g.createImageData(n, n);
@@ -493,11 +505,47 @@ const drift = (() => {
   return on => runs.forEach(a => on ? a.play() : a.pause());
 })();
 
+// The background answers the mouse: the patches lean towards it, each at its own pace, and a wide haze gathers under it,
+// smearing in the direction of travel. A click or tap sends out one soft ring. Only runs while something is catching up.
+{
+  const sky = document.querySelector(".sky"), haze = sky.querySelector(".follow");
+  const LEAN = [.3, .16, .24, .12, .28], PACE = [1.9, 1.3, 1.6, 1.1, 2.2]; // share of the mouse's distance from the middle; higher is quicker
+  const parts = [...sky.querySelectorAll(".push")].map((el, i) => ({ el, lean: LEAN[i], pace: PACE[i], x: 0, y: 0 }));
+  const h = { x: 0, y: 0, vx: 0, vy: 0 }; let mx = 0, my = 0, raf = 0, last = 0;
+  const step = t => {
+    const dt = Math.max(.001, Math.min(.05, (t - last) / 1000)); last = t; let left = 0;
+    for (const p of parts) {
+      const x = (mx - innerWidth / 2) * p.lean, y = (my - innerHeight / 2) * p.lean, k = 1 - Math.exp(-dt * p.pace);
+      p.x += (x - p.x) * k; p.y += (y - p.y) * k; left = Math.max(left, Math.abs(x - p.x), Math.abs(y - p.y));
+      p.el.style.translate = `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`;
+    }
+    const k = 1 - Math.exp(-dt * 3), dx = (mx - h.x) * k, dy = (my - h.y) * k, soft = 1 - Math.exp(-dt * 5);
+    h.x += dx; h.y += dy; h.vx += (dx / dt - h.vx) * soft; h.vy += (dy / dt - h.vy) * soft;
+    const pull = Math.min(.45, Math.hypot(h.vx, h.vy) / 2600);
+    haze.style.transform = `translate(${h.x.toFixed(1)}px,${h.y.toFixed(1)}px) rotate(${Math.atan2(h.vy, h.vx).toFixed(3)}rad) scale(${(1 + pull).toFixed(3)},${(1 - pull * .5).toFixed(3)})`;
+    left = Math.max(left, Math.abs(mx - h.x), Math.abs(my - h.y), pull * 100);
+    raf = left > .5 && !held ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener("pointermove", e => {
+    if (e.pointerType === "touch" || held) return;
+    mx = e.clientX; my = e.clientY;
+    if (!sky.classList.contains("near")) { sky.classList.add("near"); h.x = mx; h.y = my; h.vx = h.vy = 0; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => sky.classList.remove("near"));
+  addEventListener("pointerup", e => {
+    if (held || sky.querySelectorAll(".ring").length > 2) return;
+    const ring = document.createElement("div"); ring.className = "ring"; ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px";
+    sky.insertBefore(ring, sky.querySelector(".grain"));
+    ring.animate({ scale: [.04, 1], opacity: [.9, 0] }, { duration: 1500, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }).onfinish = () => ring.remove();
+  }, { passive: true });
+}
+
 // Home page orbit. Returns a function that stops it. "spot" is how far round it is, kept between visits.
 let stopOrbit = null, spot = { turn: 0, spin: 0 };
 function orbit(work) {
   const $ = q => work.querySelector(q), box = $(".orbit"), svg = $("svg"), now = $(".now"), play = $(".play");
-  const off = new AbortController(), on = { signal: off.signal }, rest = "<span>Portfolio</span>";
+  const off = new AbortController(), on = { signal: off.signal }, rest = `<span>${PROFILE.name}</span>`;
   const planets = [...work.querySelectorAll(".planet")].map(el => ({ el, hero: el.querySelector(".hero"), moons: [...el.querySelectorAll(".moon")] }));
   const SPIN = 26; let lap = 70, runs = [], size = "", active = null, seen = true, rate = held ? 0 : 1, raf = 0, last = 0;
   const lerp = (a, b, t) => a + (b - a) * t, xy = (x, y) => ({ translate: `${x.toFixed(2)}px ${y.toFixed(2)}px` });
@@ -541,29 +589,30 @@ function orbit(work) {
     p.el.addEventListener("focus", () => p.el.matches(":focus-visible") && pick(p), on);
     p.el.addEventListener("blur", () => active === p && pick(null), on);
   }
-  play.addEventListener("click", () => { held = !held; play.textContent = held ? "Play" : "Pause"; drift(!held); if (held) stopReveal(); settle(); }, on);
+  play.addEventListener("click", () => { held = !held; play.textContent = held ? "Play" : "Pause"; drift(!held); root.classList.toggle("still", held); if (held) stopReveal(); settle(); }, on);
   const io = new IntersectionObserver(([e]) => { if (seen !== e.isIntersecting) { seen = e.isIntersecting; runs.forEach(a => seen ? a.play() : a.pause()); } }); io.observe(box);
   const ro = new ResizeObserver(measure); ro.observe(box);
   now.innerHTML = rest; play.textContent = held ? "Play" : "Pause"; measure();
   return () => { keep(); cancelAnimationFrame(raf); off.abort(); io.disconnect(); ro.disconnect(); runs.forEach(a => a.cancel()); };
 }
 
-// Appearing on scroll. Text rises, ruled lines draw from the left, pictures rise while easing back from a slight zoom.
+// Appearing on scroll. Whole groups move, not each line: text rises a little, heading rules draw from the left,
+// and pictures ease back from a slight zoom.
 // Each piece moves once per visit to a page. When the reader returns to a place, what is on screen there is simply shown.
 const EASE = "cubic-bezier(.22,1,.36,1)";
-const RISE = ".title,.block h2,.p-head>div>.caps,.p-head h1,.just,.note,.lead,.facts li,figcaption,.pn a,.stage", DRAW = ".ruled,.tbl>div,.themes li", SHOW = ".frame,.p-head .sq";
+const RISE = ".title,.block h2,.p-head>div>.caps,.p-head h1,.just,.note,.lead,.facts ul,.tbl,.themes,figcaption,.pn a,.stage", DRAW = ".ruled", SHOW = ".frame,.p-head .sq";
 let stopReveal = () => {};
 function reveal(back, first) {
   stopReveal(); if (held) return;
   let calm = 0;
   const go = (el, order) => {
     el.classList.remove("wait");
-    const time = { duration: 900, delay: Math.min(order, 6) * 55, easing: EASE, fill: "backwards" };
+    const time = { duration: 700, delay: Math.min(order, 6) * 45, easing: EASE, fill: "backwards" };
     // Seen quickly, settled slowly: a fast scroll never meets an empty page.
     if (!el.matches(DRAW)) el.animate({ opacity: [0, 1] }, { ...time, duration: 380, easing: "linear" });
-    if (el.matches(SHOW)) { el.animate({ translate: ["0 56px", "0 0"] }, { ...time, duration: 1100 }); if (el.firstElementChild) el.firstElementChild.animate({ scale: [1.12, 1] }, { ...time, duration: 1500 }); }
+    if (el.matches(SHOW)) { el.animate({ translate: ["0 24px", "0 0"] }, { ...time, duration: 900 }); if (el.firstElementChild) el.firstElementChild.animate({ scale: [1.05, 1] }, { ...time, duration: 1200 }); }
     else if (el.matches(DRAW)) el.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] }, time);
-    else el.animate({ translate: ["0 28px", "0 0"] }, time);
+    else el.animate({ translate: ["0 16px", "0 0"] }, time);
     clearTimeout(calm); calm = setTimeout(() => dispatchEvent(new Event("page-settled")), 1800); // the glass looks again
   };
   const io = new IntersectionObserver(all => all.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left).forEach((e, i) => { io.unobserve(e.target); go(e.target, i); }), { rootMargin: "0px 0px -40px" });
