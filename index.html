@@ -50,7 +50,7 @@ header a.pill{padding:0 20px}
 header a.pill:hover{text-decoration:none}
 nav{padding:0 8px}
 nav a{padding:12px clamp(8px,1.4vw,16px);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
-nav a:hover{text-decoration:none;color:var(--grey)}
+nav a:hover{text-decoration:none}
 /* liquid glass: this is the look without glass.js; with it, the glass is drawn over these */
 [data-liquid]{position:relative;isolation:isolate}
 [data-liquid=control]{border-radius:999px;color:var(--ink);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -68,6 +68,7 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(112,106,97,.6)}
 .orbit .sun{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
 .orbit .sun h1{font-weight:300;font-size:clamp(22px,4.4vw,56px);line-height:1.15;color:var(--ink)}
+.orbit .sun h1 span{display:inline-block}
 .orbit .sun .now{margin-top:12px;height:24px;font-size:16px;line-height:24px;color:var(--body)}
 .orbit .now>span{display:block}
 .planet{position:absolute;left:50%;top:50%;width:0;height:0;will-change:translate}
@@ -88,8 +89,9 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .planet:active .hero{scale:.96}
 .planet em{position:absolute;translate:-50% -50%;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px #fff,0 1px 4px rgba(28,28,28,.14);color:var(--ink);font:500 13px/20px var(--sans);white-space:nowrap}
 .views{display:flex;justify-content:center;padding:8px 0 24px}
-.views button{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.72);color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:border-color .15s var(--ease)}
-.views button:hover{border-color:var(--ink)}
+.views button{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.72);color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:border-color .3s var(--ease),scale .4s var(--ease),background-color .3s var(--ease)}
+.views button:hover{border-color:var(--ink);background:#fff;scale:1.06}
+.views button:active{scale:.94}
 .views button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* tables */
 .tbl{border-top:1px solid var(--hair)}
@@ -108,6 +110,7 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 /* plus sign, or minus when the theme is open */
 .themes button i{flex:none;align-self:center;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:rotate .4s var(--ease)}
 .themes [aria-expanded=true] i{rotate:180deg;background-size:100% 1.5px,0 0}
+.themes button:active span{translate:2px 0}
 .themes button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 /* the projects of the chosen theme: beside the list, or under the chosen theme on small screens */
 .stage{display:grid;gap:16px;align-content:start;margin-top:32px;min-height:264px}
@@ -119,11 +122,12 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .stage small{display:block;font-size:13px;line-height:20px;color:var(--grey);text-wrap:balance}
 .themes .stage{margin:4px 0 24px;min-height:0}
 .tbl .links{display:block;margin:-9px 0}
-.tbl .links a{display:inline-block;line-height:26px;padding:9px 0;margin-right:16px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.tbl .links a{display:inline-block;line-height:26px;padding:9px 0;margin-right:16px}
 .themes li:nth-child(-n+2){border-top-color:var(--hair)}
 .themes li:nth-last-child(-n+2){border-bottom:1px solid var(--hair)}
 .about{padding-top:clamp(96px,10vw,140px);padding-bottom:clamp(72px,8vw,112px)}
-.about .face{width:100%;max-width:320px;margin-top:32px;filter:grayscale(1)}
+.about .face{max-width:320px;margin-top:32px}
+.about .face img{width:100%;filter:grayscale(1)}
 .lead{max-width:320px;margin-top:24px;font-weight:300;font-size:clamp(18px,1.4vw,20px);line-height:1.6;color:var(--ink);text-wrap:pretty}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:48px clamp(24px,3vw,40px);margin-top:calc(1.1*clamp(30px,4vw,48px) + 32px)} /* level with the top of the portrait */
 .facts .ruled{margin-bottom:16px}
@@ -134,10 +138,14 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .facts .skills{columns:2;column-gap:16px}
 .facts .skills li{margin:0}
 .facts .contact a{display:inline-block;padding:10px 0;margin:-10px 0;overflow-wrap:anywhere}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:14px;transition:background-color .15s var(--ease),scale .15s var(--ease)}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:14px;position:relative;overflow:hidden;isolation:isolate;transition:translate .4s var(--ease),scale .3s var(--ease),box-shadow .4s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#655b4f;scale:0 1;transform-origin:0 50%;transition:scale .55s var(--ease)}
+.btn i{display:inline-block;margin-left:10px;font-style:normal}
 .facts .contact .btn{margin:0;padding:12px 24px}
-.btn:active{scale:.98}
-.btn:hover{background:var(--body);color:#fff;text-decoration:none}
+.btn:hover{color:#fff;text-decoration:none;translate:0 -2px;box-shadow:0 12px 20px -12px rgba(28,28,28,.6)}
+.btn:hover::before{scale:1 1}
+.btn:hover i{animation:m-drop .6s var(--ease)}
+.btn:active{scale:.95}
 /* project page */
 .p-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);padding:calc(60px + clamp(48px,7vw,96px)) 0 0;align-items:start}
 .p-head h1{font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:var(--ink);margin:8px 0 36px}
@@ -160,7 +168,11 @@ figcaption span{color:var(--ink);font-weight:500;margin-right:8px}
 .pn a:last-child{text-align:right}
 .pn a:hover{text-decoration:none}
 .pn b{display:block;font-weight:300;font-size:clamp(20px,2.6vw,30px);color:var(--ink);margin-top:4px}
-.pn a:hover b{color:var(--grey)}
+.pn b,.pn i{transition:translate .5s var(--ease)}
+.pn i{display:inline-block;font-style:normal}
+.pn a:first-child:hover i{translate:-8px 0}.pn a:last-child:hover i{translate:8px 0}
+.pn a:first-child:hover b{translate:-6px 0}.pn a:last-child:hover b{translate:6px 0}
+.pn a:active b{translate:0 2px}
 .note{border-left:1px solid var(--ink);padding:4px 0 4px 16px;margin-top:20px;font-size:13px;color:var(--grey)}
 footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
@@ -176,6 +188,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}.facts{gap:40px}.themes button{min-height:56px;padding:12px 0}.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}
   header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:44px}header .pill,nav a{letter-spacing:.1em}header a.pill{padding:0 14px}nav{padding:0 4px}.planet em{width:max-content;max-width:88px;white-space:normal;text-wrap:balance;text-align:center;font-size:11px;line-height:14px;padding:2px 6px;border-radius:12px}.orbit .sun h1 span{display:block}.orbit .sun .now{max-width:104px;margin:8px auto 0;font-size:14px;line-height:20px}nav a{padding:12px 8px}}
 @media (max-width:340px){header .wrap{gap:4px;padding-left:8px;padding-right:8px}header a.pill{padding:0 10px}nav a{padding:12px 6px}}
+/* movement. Links draw a line under themselves; the script adds .wait to whatever is about to appear on scroll */
+nav a,header a.pill,.facts .contact a:not(.btn),.tbl .links a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;background-origin:content-box;transition:background-size .5s var(--ease)}
+header a.pill{background:none}
+.tbl .links a{background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--line),var(--line));background-size:0 1px,100% 1px}
+nav a:hover,.facts .contact a:not(.btn):hover{background-size:100% 1px;text-decoration:none}
+.tbl .links a:hover{background-size:100% 1px,100% 1px;text-decoration:none}
+nav a:active,header a.pill:active,.tbl .links a:active{opacity:.55}
+.frame{overflow:hidden}
+.wait{opacity:0}
+@media print{.wait{opacity:1}}
+@keyframes m-drop{40%{translate:0 5px}}
+@keyframes m-away{to{opacity:.1;scale:.93}}
+@keyframes m-lag{to{translate:0 14%}}
+@keyframes m-line{from{scale:0 1}}
+/* tied to the scroll itself, where the browser can: the orbit recedes, the opening picture lags, a line shows progress */
+@supports (animation-timeline:view()) and (animation-range:exit){
+  .orbit{animation:m-away linear both;animation-timeline:--work;animation-range:exit 5% exit 90%}
+  #work{view-timeline:--work}
+  .wide{view-timeline:--wide}
+  .wide img{animation:m-lag linear both;animation-timeline:--wide;animation-range:exit}
+  html:not(.home) header::after{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--ink);transform-origin:0 50%;animation:m-line linear both;animation-timeline:scroll(root)}
+}
 /* page change. "shot" is the picture that grows out of the orbit into the page, or shrinks back into it */
 /* The background cross-fades on its own; over it the old page clears first, then the new one arrives. */
 .sky{view-transition-name:sky}
@@ -391,7 +425,7 @@ function aboutBlock() {
   const P = PROFILE;
   const list = rows => `<ul>${rows.map(([a, b, c]) => `<li><b>${esc(a)}</b><small>${esc(b)}</small><small>${esc(c)}</small></li>`).join("")}</ul>`;
   return `<section class="about" id="about"><div class="wrap split">
-    <div><h2 class="title">About</h2><img class="face" src="${src("profile")}" ${dim("profile")} alt="Portrait of ${P.name}">
+    <div><h2 class="title">About</h2><div class="face frame"><img src="${src("profile")}" ${dim("profile")} alt="Portrait of ${P.name}"></div>
       <p class="lead">${esc(P.profile)}</p></div>
     <div class="facts">
         <div><h3 class="ruled">Experience.</h3>${list(P.experience)}</div>
@@ -399,14 +433,14 @@ function aboutBlock() {
         <div><h3 class="ruled">Skills.</h3><ul class="skills">${P.skills.flat().map(k => `<li>${esc(k)}</li>`).join("")}</ul></div>
         <div class="contact"><h3 class="ruled">Contact.</h3><ul>
           <li><a href="mailto:${P.email}">${P.email}</a><br>${P.phone}<br>${P.address}</li>
-          <li><a class="btn" href="Meesam_Moosa_CV.pdf" download>Download CV (PDF)</a></li></ul></div>
+          <li><a class="btn" href="Meesam_Moosa_CV.pdf" download>Download CV (PDF)<i aria-hidden="true">&darr;</i></a></li></ul></div>
     </div>
   </div></section>`;
 }
 function project(i) {
   const p = PROJECTS[i], prev = PROJECTS[i - 1], next = PROJECTS[i + 1];
   let f = 0;
-  const fig = ([n, c, wide]) => `<figure${wide === "m" ? ' class="m"' : wide ? ' class="w"' : ""}><img src="${src(n)}" ${dim(n)} alt="${esc(c)}" loading="lazy" decoding="async"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
+  const fig = ([n, c, wide]) => `<figure${wide === "m" ? ' class="m"' : wide ? ' class="w"' : ""}><div class="frame"><img src="${src(n)}" ${dim(n)} alt="${esc(c)}" loading="lazy" decoding="async"></div><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
   const text = `<div><div class="ruled">Description.</div><div class="just">${p.desc.map(t => `<p>${t}</p>`).join("")}</div>
       ${p.note ? `<p class="note">${p.note}</p>` : ""}</div>`;
   const head = p.wide
@@ -418,8 +452,8 @@ function project(i) {
       ${p.sections.map(s => `<section class="block"><h2>${s.h}</h2><div>${s.t ? `<p class="just">${s.t}</p>` : ""}</div></section>
         <div class="gal">${s.imgs.map(fig).join("")}</div>`).join("")}
       <div class="pn">
-        ${prev ? `<a href="#/${prev.slug}"><span class="caps grey">&larr; Semester ${prev.sem}</span><b>${esc(prev.title)}</b></a>` : `<a href="#/"><span class="caps grey">&larr; Back</span><b>Selected Works</b></a>`}
-        ${next ? `<a href="#/${next.slug}"><span class="caps grey">Semester ${next.sem} &rarr;</span><b>${esc(next.title)}</b></a>` : `<a href="#/about"><span class="caps grey">Next &rarr;</span><b>About</b></a>`}
+        ${prev ? `<a href="#/${prev.slug}"><span class="caps grey"><i>&larr;</i> Semester ${prev.sem}</span><b>${esc(prev.title)}</b></a>` : `<a href="#/"><span class="caps grey"><i>&larr;</i> Back</span><b>Selected Works</b></a>`}
+        ${next ? `<a href="#/${next.slug}"><span class="caps grey">Semester ${next.sem} <i>&rarr;</i></span><b>${esc(next.title)}</b></a>` : `<a href="#/about"><span class="caps grey">Next <i>&rarr;</i></span><b>About</b></a>`}
       </div>
     </div>`;
 }
@@ -507,11 +541,49 @@ function orbit(work) {
     p.el.addEventListener("focus", () => p.el.matches(":focus-visible") && pick(p), on);
     p.el.addEventListener("blur", () => active === p && pick(null), on);
   }
-  play.addEventListener("click", () => { held = !held; play.textContent = held ? "Play" : "Pause"; drift(!held); settle(); }, on);
+  play.addEventListener("click", () => { held = !held; play.textContent = held ? "Play" : "Pause"; drift(!held); if (held) stopReveal(); settle(); }, on);
   const io = new IntersectionObserver(([e]) => { if (seen !== e.isIntersecting) { seen = e.isIntersecting; runs.forEach(a => seen ? a.play() : a.pause()); } }); io.observe(box);
   const ro = new ResizeObserver(measure); ro.observe(box);
   now.innerHTML = rest; play.textContent = held ? "Play" : "Pause"; measure();
   return () => { keep(); cancelAnimationFrame(raf); off.abort(); io.disconnect(); ro.disconnect(); runs.forEach(a => a.cancel()); };
+}
+
+// Appearing on scroll. Text rises, ruled lines draw from the left, pictures rise while easing back from a slight zoom.
+// Each piece moves once per visit to a page. When the reader returns to a place, what is on screen there is simply shown.
+const EASE = "cubic-bezier(.22,1,.36,1)";
+const RISE = ".title,.block h2,.p-head>div>.caps,.p-head h1,.just,.note,.lead,.facts li,figcaption,.pn a,.stage", DRAW = ".ruled,.tbl>div,.themes li", SHOW = ".frame,.p-head .sq";
+let stopReveal = () => {};
+function reveal(back, first) {
+  stopReveal(); if (held) return;
+  let calm = 0;
+  const go = (el, order) => {
+    el.classList.remove("wait");
+    const time = { duration: 900, delay: Math.min(order, 6) * 55, easing: EASE, fill: "backwards" };
+    // Seen quickly, settled slowly: a fast scroll never meets an empty page.
+    if (!el.matches(DRAW)) el.animate({ opacity: [0, 1] }, { ...time, duration: 380, easing: "linear" });
+    if (el.matches(SHOW)) { el.animate({ translate: ["0 56px", "0 0"] }, { ...time, duration: 1100 }); if (el.firstElementChild) el.firstElementChild.animate({ scale: [1.12, 1] }, { ...time, duration: 1500 }); }
+    else if (el.matches(DRAW)) el.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0 0 0 0)"] }, time);
+    else el.animate({ translate: ["0 28px", "0 0"] }, time);
+    clearTimeout(calm); calm = setTimeout(() => dispatchEvent(new Event("page-settled")), 1800); // the glass looks again
+  };
+  const io = new IntersectionObserver(all => all.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left).forEach((e, i) => { io.unobserve(e.target); go(e.target, i); }), { rootMargin: "0px 0px -40px" });
+  // Pictures are made ready a screen or so before they are needed.
+  const near = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); e.target.loading = "eager"; e.target.decode().catch(() => {}); } }), { rootMargin: "150% 0px" });
+  app.querySelectorAll(".frame img").forEach(el => near.observe(el));
+  const els = [...app.querySelectorAll([RISE, DRAW, SHOW].join())].filter(el => (first || !el.matches(".sq")) && !(back && el.getBoundingClientRect().top < innerHeight));
+  els.forEach(el => { el.classList.add("wait"); io.observe(el); });
+  stopReveal = () => { io.disconnect(); near.disconnect(); clearTimeout(calm); els.forEach(el => el.classList.remove("wait")); };
+}
+// The first time the site opens: the name rises, the ring draws itself and the projects arrive one by one.
+function opening() {
+  if (held) return;
+  const time = (duration, delay) => ({ duration, delay, easing: EASE, fill: "backwards" });
+  document.querySelectorAll("header .pill").forEach((el, i) => el.animate({ opacity: [0, 1], translate: ["0 -24px", "0 0"] }, time(900, 200 + i * 100)));
+  const tag = app.querySelector(".wide"); if (tag) { tag.firstElementChild.animate({ opacity: [0, 1], scale: [1.1, 1.01] }, time(1400, 0)); tag.lastElementChild.animate({ opacity: [0, 1], translate: ["0 28px", "0 0"] }, time(900, 300)); }
+  if (page !== HOME) return;
+  app.querySelectorAll(".sun h1 span,.sun .now,.views").forEach((el, i) => el.animate({ opacity: [0, 1], translate: ["0 36px", "0 0"] }, time(1100, 150 + i * 110)));
+  const ring = app.querySelector(".orbit ellipse"); if (ring) { ring.setAttribute("pathLength", 1); ring.animate({ strokeDasharray: ["0 1", "1 0"] }, time(1800, 300)); }
+  app.querySelectorAll(".planet").forEach((p, i) => p.querySelectorAll(".hero,.moon,em").forEach((el, j) => el.animate({ opacity: [0, 1], scale: [.2, 1] }, time(1000, 500 + i * 110 + j * 60))));
 }
 
 // Themes: choosing one shows its projects, choosing it again closes it (-1). The choice is kept between visits to the page.
@@ -522,9 +594,20 @@ function themes(box) {
   // On small screens the projects open under the chosen theme, and the page is held still around it.
   const seat = (fill, b = buttons[theme] || buttons[0]) => { const y = b.getBoundingClientRect().top; if (fill != null) stage.innerHTML = fill; (small.matches && theme >= 0 ? b.parentNode : side).append(stage); const d = b.getBoundingClientRect().top - y; if (d) scrollBy({ top: d, behavior: "instant" }); };
   const show = (i, move) => {
+    const was = new Map(); let ghost = null;
+    if (move && !held) {
+      for (const el of [box.previousElementSibling, box.querySelector(".title"), ...buttons.map(b => b.parentNode), box.nextElementSibling, document.querySelector("footer")]) was.set(el, el.getBoundingClientRect().top);
+      if (stage.children.length) { const b = stage.getBoundingClientRect(); ghost = stage.cloneNode(true); ghost.removeAttribute("id"); ghost.inert = true; Object.assign(ghost.style, { position: "fixed", zIndex: 1, margin: 0, minHeight: 0, left: b.left + "px", top: b.top + "px", width: b.width + "px" }); }
+    }
     const pressed = buttons[i] || buttons[theme]; theme = i; buttons.forEach((b, j) => b.setAttribute("aria-expanded", i === j));
     seat(Object.entries(i < 0 ? {} : PROFILE.themes[i][1]).map(([slug, how]) => { const n = indexOf(slug); return `<a href="#/${slug}"><i class="hero" style="background-position:${n * 20}% 0"></i><span><b>${esc(PROJECTS[n].title)}</b><small>${esc(how)}</small></span></a>`; }).join(""), pressed);
-    if (move && !held) [...stage.children].forEach((a, j) => a.animate({ opacity: [0, 1], translate: ["0 14px", "0 0"] }, { duration: 450, delay: j * 70, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }));
+    if (!move || held) return;
+    was.forEach((y, el) => { const d = y - el.getBoundingClientRect().top; if (Math.abs(d) > 1) el.animate({ translate: [`0 ${d}px`, "0 0"] }, { duration: 500, easing: EASE }); });
+    if (ghost) { document.body.append(ghost); ghost.animate({ opacity: [1, 0] }, { duration: 160, fill: "forwards" }).onfinish = () => ghost.remove(); }
+    [...stage.children].forEach((a, j) => {
+      const time = { duration: 600, delay: 60 + j * 80, easing: EASE, fill: "backwards" };
+      a.animate({ opacity: [0, 1], translate: ["0 18px", "0 0"] }, time); a.firstChild.animate({ scale: [.5, 1] }, time);
+    });
   };
   buttons.forEach((b, i) => b.addEventListener("click", () => {
     show(i === theme ? -1 : i, true);
@@ -554,8 +637,9 @@ function place(behavior) {
   if (seen && places[at] != null) scrollTo({ top: places[at], behavior });
   else if (part(key)) part(key).scrollIntoView({ behavior });
   else scrollTo({ top: 0, behavior });
-  shade();
+  shade(); return !!(seen && places[at]);
 }
+let opened = false;
 function route() {
   if (stopOrbit) { stopOrbit(); stopOrbit = null; list.stop(); list = null; }
   const i = indexOf(keyNow()); page = i >= 0 ? PROJECTS[i].slug : HOME;
@@ -563,7 +647,8 @@ function route() {
   app.innerHTML = i >= 0 ? project(i) : home();
   if (i < 0) { openTheme(); stopOrbit = orbit(document.getElementById("work")); list = themes(document.getElementById("themes")); }
   document.title = (i >= 0 ? PROJECTS[i].title + " – " : "") + PROFILE.name + " – Architecture Portfolio";
-  place("instant");
+  const back = place("instant"), first = !opened; opened = true;
+  reveal(back, first); if (first && !back) opening();
 }
 // The background is lightened once text is on screen.
 const shade = () => root.classList.toggle("read", page !== HOME || scrollY > innerHeight * .15);
