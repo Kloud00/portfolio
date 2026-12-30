@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#fff;--ink:#1c1c1c;--body:#3c3c3c;--grey:#6b6b6b;--hair:#464646;--line:#d6d6d6;
-  --panel:#eeede9;--dark:#222;
+  --paper:#fff;--ink:#1c1c1c;--body:#3c3c3c;--grey:#5a5853;--hair:#464646;--line:rgba(28,28,28,.17);
+  --panel:rgba(255,255,255,.4);--dark:#222;
   --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --gut:clamp(20px,5vw,72px);
   --edge:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut))); /* outer edge of the text column */
@@ -20,7 +20,13 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--body);font:400 15px/1.75 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{color:var(--body);font:400 15px/1.75 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+/* background: grainy gradients in white, stone and charcoal. --grain is a small tile of speckle, --grain-soft the same behind text */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -.68 2.6 0 0 0 -.7 2.6 0 0 0 -.74 0 0 0 0 .15'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -.68 2.6 0 0 0 -.7 2.6 0 0 0 -.74 0 0 0 0 .07'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{background:#eae8e3}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-2;pointer-events:none;
+  background:var(--grain-soft),radial-gradient(75% 60% at 12% 18%,#fbfaf8,rgba(251,250,248,0)),radial-gradient(80% 65% at 100% 62%,#d8d1c6,rgba(216,209,198,0)),radial-gradient(70% 50% at 20% 100%,#ddd8ce,rgba(221,216,206,0)),#eae8e3}
 img{display:block;max-width:100%;height:auto}
 h1,h2{text-wrap:balance}
 a{color:inherit;text-decoration:none}
@@ -28,7 +34,7 @@ a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;tex
 a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
 .caps{font-weight:500;font-size:13px;color:var(--ink)}
-header .caps,.cover .caps{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+header .caps{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .grey{color:var(--grey)}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none}
@@ -43,13 +49,6 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 [data-liquid]{position:relative;isolation:isolate}
 [data-liquid=control]{border-radius:999px;color:var(--ink);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 [data-liquid=card]{border-radius:26px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-/* cover */
-.cover{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;text-align:center;color:#fff;background:#111 center/cover no-repeat}
-.cover::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
-.cover>div{position:relative}
-.cover h1{font-weight:300;font-size:clamp(36px,6vw,78px);line-height:1.1;letter-spacing:.01em}
-.cover .caps{color:#eee;display:block;margin-top:24px;padding:0 20px}
-.cover .foot{position:absolute;left:0;right:0;bottom:32px;color:#ccc}
 /* titles */
 .sec{padding-top:clamp(72px,10vw,140px)}
 .title{font-weight:300;font-size:clamp(30px,4vw,48px);line-height:1.1;color:var(--ink)}
@@ -58,20 +57,18 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .cols{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);align-items:start}
 .just{max-width:68ch;text-wrap:pretty}
 .just p+p{margin-top:16px}
-/* works */
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,72px)}
-.work .im{display:block;overflow:hidden}
-.work img{width:100%;aspect-ratio:1/1;object-fit:cover;scale:1.02;transition:opacity .18s var(--ease)}
-.work:hover{text-decoration:none}.work:hover img{opacity:.82}
-.work .rw{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--hair);margin-top:16px;padding-top:8px}
-.work b{font-weight:500;font-size:14px;color:var(--ink)}
-.work small{display:block;font-size:13px;white-space:nowrap;color:var(--grey)}
-/* orbit: projects circle the name, their drawings circle them. The grid above is its still version */
-.orbit{position:relative;overflow:hidden;height:clamp(640px,94svh,880px);margin-top:24px}
-.orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--line)}
+/* orbit: opens the page. Projects circle the name, their drawings circle them */
+#work{position:relative;overflow:clip;min-height:100svh;padding-top:72px;display:flex;flex-direction:column}
+#work::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--grain),radial-gradient(48% 56% at 50% 50%,rgba(250,249,247,.95) 30%,rgba(250,249,247,0)),radial-gradient(72% 78% at 0% 0%,#1c1c1c,rgba(52,50,47,.86) 28%,rgba(134,124,111,.5) 62%,rgba(190,180,166,0)),radial-gradient(76% 74% at 100% 88%,#2a2927,rgba(74,71,66,.8) 30%,rgba(158,147,132,.45) 64%,rgba(190,180,166,0)),linear-gradient(200deg,#faf8f4,#d6cfc3);
+  -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.orbit{position:relative;flex:1;min-height:500px;max-height:900px}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(28,28,28,.28)}
 .orbit .sun{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
-.orbit .sun b{font-weight:300;font-size:clamp(22px,4.4vw,56px);line-height:1.15;color:var(--ink)}
-.orbit .sun .now{margin-top:12px;font-size:13px;color:var(--grey)}
+.orbit .sun h1{font-weight:300;font-size:clamp(22px,4.4vw,56px);line-height:1.15;color:var(--ink)}
+.orbit .sun .now{margin-top:12px;min-height:48px;font-size:14px;line-height:24px;color:var(--body)}
+.orbit .now>span{display:block}
+.orbit .now i{font-style:normal}.orbit .now span span{white-space:nowrap}
 .planet{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
 .planet:hover{text-decoration:none}
 .planet:focus-visible{outline:none}
@@ -86,11 +83,10 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .planet .hero{background-size:600% 500%}
 .planet .moon{background-size:600% 500%;will-change:transform}
 .planet em{position:absolute;translate:-50% -50%;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px #fff,0 1px 4px rgba(28,28,28,.14);color:var(--ink);font:500 13px/20px var(--sans);white-space:nowrap}
-.views{display:flex;justify-content:center;gap:8px;margin-top:16px}
-.views button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:border-color .15s var(--ease)}
+.views{display:flex;justify-content:center;padding:8px 0 24px}
+.views button{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.72);color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:border-color .15s var(--ease)}
 .views button:hover{border-color:var(--ink)}
 .views button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-#work[data-view=orbit] .works,#work[data-view=grid] .orbit,#work[data-view=grid] .play{display:none}
 /* tables */
 .tbl{border-top:1px solid var(--hair)}
 .tbl>div{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
@@ -148,14 +144,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media (max-width:1240px){.about{grid-template-columns:1fr}.prof{grid-template-columns:minmax(200px,1fr) 2fr;align-items:end}}
 @media (max-width:900px){
   .cols,.about,.closing,.p-head,.intro,.block{grid-template-columns:1fr}
-  .works{grid-template-columns:1fr 1fr}
   .gal{grid-template-columns:1fr}
   .colo>div{grid-template-columns:30px 1fr 1fr}
   .colo>div>:nth-child(4),.colo>div>:nth-child(5){display:none}
 }
 @media (max-width:700px){.prof{grid-template-columns:1fr}}
-@media (max-width:560px){.works,.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}
-  header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:44px}header .pill,nav a{letter-spacing:.1em}header a.pill{padding:0 14px}nav{padding:0 4px}.planet em{font-size:11px;line-height:16px;padding:2px 6px}.orbit .sun b span{display:block}.orbit .sun .now{max-width:96px;margin:8px auto 0;font-size:12px;line-height:1.4}nav a{padding:12px 8px}.cover .caps{letter-spacing:.12em}}
+@media (max-width:560px){.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}
+  header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:44px}header .pill,nav a{letter-spacing:.1em}header a.pill{padding:0 14px}nav{padding:0 4px}.planet em{width:max-content;max-width:88px;white-space:normal;text-wrap:balance;text-align:center;font-size:11px;line-height:14px;padding:2px 6px;border-radius:12px}.orbit .sun h1 span{display:block}.orbit .sun .now{max-width:104px;margin:8px auto 0;font-size:12px;line-height:16px}.orbit .now span+span{margin-top:4px}.orbit .now i{display:none}.orbit .now span span{display:block}nav a{padding:12px 8px}}
+@media (max-width:340px){header .wrap{gap:4px;padding-left:8px;padding-right:8px}header a.pill{padding:0 10px}nav a{padding:12px 6px}}
 /* page change: a short fade */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease)}
 header{view-transition-name:bar}
@@ -312,25 +308,15 @@ const metaTable = p => `<div class="tbl">
 function home() {
   const P = PROFILE;
   return `
-  <section class="cover" style="background-image:url('${src("cover_dark")}')"><div>
-    <h1>Architecture Portfolio</h1>
-    <span class="caps">${P.name} &nbsp;·&nbsp; ${P.role}</span>
-  </div><span class="caps foot">BA Architectural Design &nbsp;·&nbsp; 2023 — 2026</span></section>
-
-  <section class="sec" id="work" data-view="grid">
-    <div class="wrap"><div class="cols"><h2 class="title">Selected Works</h2>
-      <div><div class="ruled">Foreword.</div><p class="just">Six semesters of design work, arranged in the order it was made: from client-centred houses, through dense urban mixed-use and an island homestay, to a floating lagoon settlement and high-density housing.</p></div></div></div>
+  <section id="work">
     <div class="orbit"><svg aria-hidden="true"></svg>
-      <div class="sun"><b>${P.name.split(" ").map(w => `<span>${w}</span>`).join(" ")}</b><span class="now" aria-hidden="true"></span></div>
+      <div class="sun"><h1>${P.name.split(" ").map(w => `<span>${w}</span>`).join(" ")}</h1><div class="now"></div></div>
       ${PROJECTS.map((p, i) => `<a class="planet" href="#/${p.slug}" aria-label="${esc(p.title)}, Semester ${p.sem}, ${p.year}"><i class="hit"></i><i class="hero" style="background-position:${i * 20}% 0"></i>${Array.from({ length: p.moons }, (_, j) => `<i class="moon" style="background-position:${i * 20}% ${(j + 1) * 25}%"></i>`).join("")}<em aria-hidden="true">${esc(p.title)}</em></a>`).join("")}
     </div>
-    <div class="wrap"><div class="works">
-      ${PROJECTS.map(p => `<a class="work" href="#/${p.slug}">
-        <span class="im"><img src="${src(p.hero)}" ${dim(p.hero)} alt="${esc(p.title)}" loading="lazy"></span>
-        <div class="rw"><b>${p.n}&nbsp;&nbsp; ${esc(p.title)}</b><small>Semester ${p.sem} · ${p.year}</small></div></a>`).join("")}
-    </div></div>
-    <div class="views"><button type="button" class="play">Pause</button><button type="button" class="swap">Orbit view</button></div>
+    <div class="views"><button type="button" class="play">Pause</button></div>
   </section>
+  <section class="sec"><div class="wrap"><div class="cols"><h2 class="title">Selected Works</h2>
+    <div><div class="ruled">Foreword.</div><p class="just">Six semesters of design work, arranged in the order it was made: from client-centred houses, through dense urban mixed-use and an island homestay, to a floating lagoon settlement and high-density housing.</p></div></div></div></section>
   ${aboutBlock()}
   <section class="closing">
     <div class="l"><span class="caps grey">Themes</span><div class="themes">${P.themes.join("<br>")}</div></div>
@@ -392,25 +378,27 @@ function project(i) {
     </div>`;
 }
 // Home page orbit. Returns a function that stops it.
-let stopOrbit = null, chosenView = null;
+let stopOrbit = null;
 function orbit(work) {
-  const $ = q => work.querySelector(q), box = $(".orbit"), svg = $("svg"), now = $(".now"), play = $(".play"), swap = $(".swap");
+  const $ = q => work.querySelector(q), box = $(".orbit"), svg = $("svg"), now = $(".now"), play = $(".play");
   const still = matchMedia("(prefers-reduced-motion: reduce)"), off = new AbortController(), on = { signal: off.signal };
-  const rest = `${PROJECTS.length} projects, ${PROJECTS[0].year} — ${PROJECTS[PROJECTS.length - 1].year}`;
+  const years = `${PROJECTS[0].year} — ${PROJECTS[PROJECTS.length - 1].year}`;
+  const rest = `<span>${PROFILE.role}</span><span>BA Architectural Design<i> · </i><span>${years}</span></span>`;
   const planets = [...work.querySelectorAll(".planet")].map(el => ({ el, hero: el.querySelector(".hero"), moons: [...el.querySelectorAll(".moon")], open: 0 }));
-  let k = 1, R = 0, path = [], turn = 0, spin = 0, speed = 1, paused = false, active = null, seen = false, raf = 0, last = 0, looked = 0;
+  let k = 1, R = 0, lap = 110, path = [], turn = 0, spin = 0, speed = 1, paused = false, active = null, seen = false, raf = 0, last = 0, looked = 0;
   const lerp = (a, b, t) => a + (b - a) * t;
   // Equal steps along the ellipse, so projects keep the same distance from each other all the way round.
   const measure = () => {
     const W = box.clientWidth, H = box.clientHeight; if (!W) return;
-    k = Math.max(.5, Math.min(1, W / 1240, H / 860)); R = 118 * k;
-    const rx = Math.min(560, W / 2 - (W < 600 ? 59 : 166 * k)), ry = H / 2 - 184 * k, pts = [[rx, 0]], len = [0], N = 720;
+    const phone = W < 600;
+    k = Math.max(Math.min(.5, W / 850), Math.min(1, W / 1240, H / 860)); R = (phone ? 104 : 118) * k; lap = phone ? 80 : 110;
+    const rx = Math.min(560, W / 2 - (phone ? 140 : 166) * k), ry = H / 2 - (phone ? 140 : 160) * k, pts = [[rx, 0]], len = [0], N = 720;
     for (let i = 1; i <= N; i++) { const a = i / N * 2 * Math.PI, q = [rx * Math.cos(a), ry * Math.sin(a)], o = pts[i - 1]; pts.push(q); len.push(len[i - 1] + Math.hypot(q[0] - o[0], q[1] - o[1])); }
     path = []; for (let i = 0, j = 0; i < N; i++) { const d = i / N * len[N]; while (len[j + 1] < d) j++; const t = (d - len[j]) / (len[j + 1] - len[j]); path.push([lerp(pts[j][0], pts[j + 1][0], t), lerp(pts[j][1], pts[j + 1][1], t)]); }
     svg.innerHTML = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${rx}" ry="${ry}"/>`;
     for (const p of planets) {
       const size = (el, w, h) => { el.style.width = w + "px"; el.style.height = h + "px"; };
-      size(p.el.querySelector(".hit"), 2 * R, 2 * R); size(p.hero, 150 * k, 150 * k); p.moons.forEach(m => size(m, 70 * k, 70 * k));
+      size(p.el.querySelector(".hit"), 2 * R, 2 * R); size(p.hero, 150 * k, 150 * k); p.moons.forEach(m => size(m, (phone ? 60 : 70) * k, (phone ? 60 : 70) * k));
       p.el.querySelector("em").style.top = 72 * k + "px";
     }
     draw();
@@ -424,7 +412,7 @@ function orbit(work) {
   const frame = t => {
     raf = 0; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
     const goal = paused || active ? 0 : 1; speed = Math.abs(goal - speed) < .004 ? goal : lerp(speed, goal, 1 - Math.exp(-dt * 6));
-    turn = (turn + dt * speed / 110) % 1; spin = (spin - dt * speed / 36 + 1) % 1;
+    turn = (turn + dt * speed / lap) % 1; spin = (spin - dt * speed / 36 + 1) % 1;
     let moving = speed > 0;
     for (const p of planets) { const o = p === active ? 1 : 0; if (p.open !== o) { p.open = Math.abs(o - p.open) < .004 ? o : lerp(p.open, o, 1 - Math.exp(-dt * 9)); moving = true; } }
     draw();
@@ -432,14 +420,13 @@ function orbit(work) {
     if (moving && t - looked > 120) { const y = box.getBoundingClientRect(); if (y.top < 70 && y.bottom > 0) { looked = t; document.querySelectorAll("header [data-liquid]").forEach(g => g.dispatchEvent(new Event("glass-measure"))); } }
     if (moving) go();
   };
-  const go = () => { if (!raf && seen && !document.hidden && work.dataset.view === "orbit") raf = requestAnimationFrame(frame); };
+  const go = () => { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(frame); };
   const halt = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
   const wake = () => { if (!raf) last = 0; go(); };
   const pick = p => {
     active = p; planets.forEach(q => q.el.style.zIndex = q === p ? 2 : 1);
-    const at = p ? PROJECTS[planets.indexOf(p)] : null; now.textContent = at ? `Semester ${at.sem} · ${at.brief}` : rest; wake();
+    const at = p ? PROJECTS[planets.indexOf(p)] : null; now.innerHTML = at ? `<span>Semester ${at.sem}</span><span>${esc(at.brief)}</span>` : rest; wake();
   };
-  const show = view => { work.dataset.view = view; swap.textContent = view === "orbit" ? "Grid view" : "Orbit view"; halt(); if (view === "orbit") { measure(); wake(); } };
   const pause = v => { paused = v; play.textContent = v ? "Play" : "Pause"; wake(); };
   for (const p of planets) {
     p.el.addEventListener("pointerenter", e => e.pointerType === "mouse" && pick(p), on);
@@ -448,12 +435,11 @@ function orbit(work) {
     p.el.addEventListener("blur", () => active === p && pick(null), on);
   }
   play.addEventListener("click", () => pause(!paused), on);
-  swap.addEventListener("click", () => { chosenView = work.dataset.view === "orbit" ? "grid" : "orbit"; show(chosenView); }, on);
   document.addEventListener("visibilitychange", () => document.hidden ? halt() : wake(), on);
-  still.addEventListener("change", () => { if (still.matches) { pause(true); show("grid"); } }, on);
+  still.addEventListener("change", () => { if (still.matches) pause(true); }, on);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? wake() : halt(); }); io.observe(box);
-  const ro = new ResizeObserver(() => work.dataset.view === "orbit" && measure()); ro.observe(box);
-  now.textContent = rest; if (still.matches) pause(true); show(chosenView || (still.matches ? "grid" : "orbit"));
+  const ro = new ResizeObserver(measure); ro.observe(box);
+  now.innerHTML = rest; if (still.matches) { speed = 0; pause(true); } measure();
   return () => { halt(); off.abort(); io.disconnect(); ro.disconnect(); };
 }
 function route() {
