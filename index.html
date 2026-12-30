@@ -6,12 +6,13 @@
 <title>Meesam Moosa – Architecture Portfolio</title>
 <meta name="description" content="Architecture portfolio of Meesam Moosa, BA Architectural Design, The Maldives National University. Six semesters of design work, 2023–2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1c1c'/%3E%3Cpath d='M9 23V9l7 9 7-9v14' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/web/orbit.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#fff;--ink:#1c1c1c;--body:#3c3c3c;--grey:#5a5853;--hair:#464646;--line:rgba(28,28,28,.17);
+  --paper:#fff;--ink:#1c1c1c;--body:#3c3c3c;--grey:#4f4d49;--hair:#464646;--line:rgba(28,28,28,.17);
   --panel:rgba(255,255,255,.4);--dark:#222;
   --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --gut:clamp(20px,5vw,72px);
@@ -21,17 +22,17 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{color:var(--body);font:400 15px/1.75 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-/* background: grainy gradients in white, stone and charcoal that drift slowly; Pause stops them (html.still). --grain is a small tile of speckle, --grain-soft the same behind text */
-:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -.68 2.6 0 0 0 -.7 2.6 0 0 0 -.74 0 0 0 0 .15'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
-  --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -.68 2.6 0 0 0 -.7 2.6 0 0 0 -.74 0 0 0 0 .07'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E")}
-html{background:#eae8e3}
-body::before,body::after{content:"";position:fixed;z-index:-2;pointer-events:none}
-body::before{inset:-20vmax;
-  background:radial-gradient(60% 50% at 25% 28%,#fbfaf8,rgba(251,250,248,0)),radial-gradient(60% 50% at 82% 60%,#d8d1c6,rgba(216,209,198,0)),radial-gradient(55% 42% at 28% 84%,#ddd8ce,rgba(221,216,206,0)),#eae8e3;
-  animation:drift-page 40s ease-in-out infinite alternate}
-body::after{inset:0;height:100lvh;background:var(--grain-soft)}
-@keyframes drift-page{from{transform:translate(-8vmax,-5vmax)}to{transform:translate(8vmax,6vmax) scale(1.1)}}
-.still body::before,.still .sky i{animation-play-state:paused!important}
+/* background: grainy gradients in white, stone and charcoal, always drifting (see "Background" in the script).
+   .veil lightens them behind text; .glow keeps the middle of the home page light for the name */
+.sky,.sky>*{position:fixed;inset:0;pointer-events:none}
+.sky{z-index:-2;height:100lvh;overflow:hidden;contain:strict;background:linear-gradient(200deg,#faf8f4,#cfc7ba)}
+.sky>*{position:absolute}
+.sky canvas{inset:auto;border-radius:0;will-change:translate,scale}
+.sky .glow{background:radial-gradient(48% 54% at 50% 50%,rgba(250,249,247,.96) 34%,rgba(250,249,247,0))}
+.sky .veil{background:#f2efe9;opacity:.8}
+.read .grain{opacity:.5}
+.sky .glow,.sky .veil,.sky .grain{transition:opacity .7s linear;will-change:opacity}
+.home:not(.read) .veil,html:not(.home) .glow{opacity:0}
 img{display:block;max-width:100%;height:auto}
 h1,h2{text-wrap:balance}
 a{color:inherit;text-decoration:none}
@@ -64,27 +65,17 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .just p+p{margin-top:16px}
 /* orbit: opens the page. Projects circle the name, their drawings circle them */
 #work{position:relative;overflow:clip;min-height:100svh;padding-top:72px;display:flex;flex-direction:column}
-.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(200deg,#faf8f4,#d6cfc3);
-  -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
-.sky i{position:absolute;width:150%;height:150%;will-change:transform}
-.sky i:nth-child(1){left:-75%;top:-75%;background:radial-gradient(closest-side,#1c1c1c,rgba(52,50,47,.86) 28%,rgba(134,124,111,.5) 62%,rgba(190,180,166,0));animation:drift-a 26s ease-in-out infinite alternate}
-.sky i:nth-child(2){right:-75%;bottom:-63%;background:radial-gradient(closest-side,#2a2927,rgba(74,71,66,.8) 30%,rgba(158,147,132,.45) 64%,rgba(190,180,166,0));animation:drift-b 32s ease-in-out infinite alternate}
-.sky i:nth-child(3){left:-50%;top:55%;height:90%;background:radial-gradient(closest-side,rgba(255,254,251,.9),rgba(255,254,251,0));animation:drift-c 22s ease-in-out infinite alternate}
-.sky::after{content:"";position:absolute;inset:0;background:var(--grain),radial-gradient(48% 56% at 50% 50%,rgba(250,249,247,.95) 30%,rgba(250,249,247,0))}
-@keyframes drift-a{from{transform:translate(-4%,-6%)}50%{transform:translate(18%,-2%) scale(1.08)}to{transform:translate(2%,20%) scale(.96)}}
-@keyframes drift-b{from{transform:translate(5%,4%)}50%{transform:translate(-4%,-24%) scale(1.05)}to{transform:translate(-20%,0) scale(.95)}}
-@keyframes drift-c{from{transform:translate(-10%,0)}to{transform:translate(45%,-18%)}}
 .orbit{position:relative;flex:1;min-height:500px;max-height:900px}
-.orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(28,28,28,.28)}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(112,106,97,.6)}
 .orbit .sun{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
 .orbit .sun h1{font-weight:300;font-size:clamp(22px,4.4vw,56px);line-height:1.15;color:var(--ink)}
 .orbit .sun .now{margin-top:12px;height:24px;font-size:16px;line-height:24px;color:var(--body)}
 .orbit .now>span{display:block}
-.planet{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
+.planet{position:absolute;left:50%;top:50%;width:0;height:0;will-change:translate}
 .planet:hover{text-decoration:none}
 .planet:focus-visible{outline:none}
 .planet:focus-visible .hero{outline:2px solid var(--ink);outline-offset:4px}
-.planet i{position:absolute;display:block;translate:-50% -50%;border-radius:50%;background:#fff url("images/web/orbit.jpg") no-repeat;box-shadow:0 0 0 1px rgba(28,28,28,.1),0 10px 24px -8px rgba(28,28,28,.28)}
+.planet i{position:absolute;display:block;transition:scale .5s var(--ease);border-radius:50%;background:#fff url("images/web/orbit.jpg") no-repeat;box-shadow:0 0 0 1px rgba(28,28,28,.1),0 10px 24px -8px rgba(28,28,28,.28)}
 /* glass: the bend at the rim is in the picture itself; this is the light on it */
 .planet i::after{content:"";position:absolute;inset:0;border-radius:50%;
   background:radial-gradient(ellipse 46% 26% at 34% 15%,rgba(255,255,255,.78),rgba(255,255,255,0) 72%),radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 62%,rgba(255,255,255,.3) 71%),radial-gradient(ellipse 60% 30% at 64% 96%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%);
@@ -92,7 +83,9 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .planet .hit{background:none;box-shadow:none}
 .planet .hit::after{content:none}
 .planet .hero{background-size:600% 500%}
-.planet .moon{background-size:600% 500%;will-change:transform}
+.planet .moon{background-size:600% 500%;will-change:translate}
+.planet.open .hero{scale:1.08}.planet.open .moon{scale:1.35}
+.planet:active .hero{scale:.96}
 .planet em{position:absolute;translate:-50% -50%;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px #fff,0 1px 4px rgba(28,28,28,.14);color:var(--ink);font:500 13px/20px var(--sans);white-space:nowrap}
 .views{display:flex;justify-content:center;padding:8px 0 24px}
 .views button{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.72);color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:border-color .15s var(--ease)}
@@ -163,9 +156,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 @media (max-width:560px){.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}
   header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:44px}header .pill,nav a{letter-spacing:.1em}header a.pill{padding:0 14px}nav{padding:0 4px}.planet em{width:max-content;max-width:88px;white-space:normal;text-wrap:balance;text-align:center;font-size:11px;line-height:14px;padding:2px 6px;border-radius:12px}.orbit .sun h1 span{display:block}.orbit .sun .now{max-width:104px;margin:8px auto 0;font-size:14px;line-height:20px}nav a{padding:12px 8px}}
 @media (max-width:340px){header .wrap{gap:4px;padding-left:8px;padding-right:8px}header a.pill{padding:0 10px}nav a{padding:12px 6px}}
-/* page change: a short fade */
-::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease)}
+/* page change. "shot" is the picture that grows out of the orbit into the page, or shrinks back into it */
+/* The background cross-fades on its own; over it the old page clears first, then the new one arrives. */
+.sky{view-transition-name:sky}
+#page{view-transition-name:page}
+::view-transition{background:#eae8e3}
+::view-transition-group(root){z-index:-2;animation:none}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(sky){z-index:-1;animation:none}
+::view-transition-old(sky){animation:none;mix-blend-mode:normal}
+::view-transition-new(sky){animation:t-in .55s linear both;mix-blend-mode:normal}
+/* --was and --is: where the old and new page sit on screen, so each keeps its own scroll position */
+::view-transition-group(page){animation:none}
+::view-transition-old(page){top:calc(var(--was) - var(--is));transform-origin:50% calc(50vh - var(--was));mix-blend-mode:normal;animation:t-out .2s linear both,t-zoom .6s var(--ease) both}
+::view-transition-new(page){transform-origin:50% calc(50vh - var(--is));mix-blend-mode:normal;animation:t-in .36s .2s linear both}
+::view-transition-group(tag){z-index:2;animation:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+::view-transition-old(tag){animation:t-out .15s linear both}
+::view-transition-new(tag){animation:t-in .3s .45s linear both}
+::view-transition-group(shot){animation-duration:.72s;animation-timing-function:cubic-bezier(.5,0,.1,1)}
+::view-transition-image-pair(shot){overflow:clip;animation:t-square .72s cubic-bezier(.5,0,.1,1) both}
+::view-transition-old(shot),::view-transition-new(shot){height:100%;width:100%;object-fit:cover;mix-blend-mode:normal}
+::view-transition-old(shot){animation:none}
+::view-transition-new(shot){animation:t-in .4s .08s linear both}
+[data-nav=close]::view-transition-image-pair(shot){animation-name:t-round}
+[data-nav=next]::view-transition-old(page),[data-nav=prev]::view-transition-new(page){--x:-2.4%}
+[data-nav=prev]::view-transition-old(page),[data-nav=next]::view-transition-new(page){--x:2.4%}
+[data-nav=next]::view-transition-new(page),[data-nav=prev]::view-transition-new(page){animation:t-in .36s .2s linear both,t-slide .8s var(--ease) both}
+::view-transition-group(bar){z-index:3}
 header{view-transition-name:bar}
+@keyframes t-in{from{opacity:0}}
+@keyframes t-out{to{opacity:0}}
+@keyframes t-zoom{to{transform:translateX(var(--x,0)) scale(1.05)}}
+@keyframes t-slide{from{transform:translateX(var(--x,0)) scale(1.05)}}
+@keyframes t-square{from{border-radius:50%}to{border-radius:0}}
+@keyframes t-round{from{border-radius:0}to{border-radius:50%}}
 </style>
 </head>
 <body>
@@ -177,11 +201,14 @@ header{view-transition-name:bar}
     <a href="Meesam_Moosa_CV.pdf" download>CV</a>
   </nav>
 </div></header>
+<div class="sky" aria-hidden="true"><div class="glow"></div><div class="veil"></div><div class="grain"></div></div>
+<div id="page">
 <main id="app"></main>
 <footer><div class="wrap">
   <span>Meesam Moosa · BA Architectural Design, The Maldives National University</span>
   <span>2023 – 2026</span>
 </div></footer>
+</div>
 
 <script>
 /* =====================================================================
@@ -319,7 +346,7 @@ const metaTable = p => `<div class="tbl">
 function home() {
   const P = PROFILE;
   return `
-  <section id="work"><div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section id="work">
     <div class="orbit"><svg aria-hidden="true"></svg>
       <div class="sun"><h1>${P.name.split(" ").map(w => `<span>${w}</span>`).join(" ")}</h1><div class="now"></div></div>
       ${PROJECTS.map((p, i) => `<a class="planet" href="#/${p.slug}" aria-label="${esc(p.title)}, Semester ${p.sem}, ${p.year}"><i class="hit"></i><i class="hero" style="background-position:${i * 20}% 0"></i>${Array.from({ length: p.moons }, (_, j) => `<i class="moon" style="background-position:${i * 20}% ${(j + 1) * 25}%"></i>`).join("")}<em aria-hidden="true">${esc(p.title)}</em></a>`).join("")}
@@ -371,7 +398,7 @@ function aboutBlock() {
 function project(i) {
   const p = PROJECTS[i], prev = PROJECTS[i - 1], next = PROJECTS[i + 1];
   let f = 0;
-  const fig = ([n, c, wide]) => `<figure${wide === "m" ? ' class="m"' : wide ? ' class="w"' : ""}><img src="${src(n)}" ${dim(n)} alt="${esc(c)}" loading="lazy"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
+  const fig = ([n, c, wide]) => `<figure${wide === "m" ? ' class="m"' : wide ? ' class="w"' : ""}><img src="${src(n)}" ${dim(n)} alt="${esc(c)}" loading="lazy" decoding="async"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
   const text = `<div><div class="ruled">Description.</div><div class="just">${p.desc.map(t => `<p>${t}</p>`).join("")}</div>
       ${p.note ? `<p class="note">${p.note}</p>` : ""}</div>`;
   const head = p.wide
@@ -388,107 +415,171 @@ function project(i) {
       </div>
     </div>`;
 }
-// Home page orbit. Returns a function that stops it.
-let stopOrbit = null, held = false;
+const root = document.documentElement;
+let held = false; // the visitor pressed Pause: nothing moves by itself until Play
+
+// Movement is handed to the browser as ready-made paths, so it stays smooth while the page is busy.
+// "at" takes 0 to 1 and gives a position; the path is a closed loop.
+const loop = (el, seconds, steps, at) => el.animate(
+  Array.from({ length: steps + 1 }, (_, i) => at(i / steps)), { duration: seconds * 1000, iterations: Infinity });
+
+// Background: soft patches of colour on slow loops, under a layer of grain.
+const drift = (() => {
+  const sky = document.querySelector(".sky"), TAU = 2 * Math.PI;
+  // colour, strength, size (vmax), centre (% of screen), travel (% of screen), seconds, start
+  const PATCHES = [
+    ["255,253,249", 1, 90, 34, 84, 40, 26, 27, .1],
+    ["142,126,106", .95, 84, 84, 12, 34, 34, 31, .55],
+    ["28,28,28", 1, 92, 8, 14, 30, 30, 36, 0],
+    ["34,32,30", .96, 98, 94, 86, 30, 30, 42, .3],
+    ["92,83,72", .85, 62, 18, 92, 36, 24, 25, .7]
+  ];
+  const runs = PATCHES.map(([rgb, power, size, x, y, dx, dy, seconds, start]) => {
+    // Drawn small and stretched: a soft patch loses nothing and costs the graphics chip very little.
+    const c = document.createElement("canvas"), g = c.getContext("2d"), n = c.width = c.height = 128;
+    const fill = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+    for (let i = 0; i <= 16; i++) fill.addColorStop(i / 16, `rgba(${rgb},${power * (.5 + .5 * Math.cos(Math.PI * i / 16))})`);
+    g.fillStyle = fill; g.fillRect(0, 0, n, n);
+    Object.assign(c.style, { width: size + "vmax", height: size + "vmax", left: `calc(${x}% - ${size / 2}vmax)`, top: `calc(${y}% - ${size / 2}vmax)` });
+    sky.insertBefore(c, sky.querySelector(".glow"));
+    return loop(c, seconds, 48, t => { const a = (t + start) * TAU; return { translate: `${(dx * Math.sin(a)).toFixed(2)}vw ${(dy * Math.sin(a + 1.2 + .5 * Math.sin(a))).toFixed(2)}vh`, scale: (1 + .16 * Math.sin(a + 2)).toFixed(3) }; });
+  });
+  const c = document.createElement("canvas"), g = c.getContext("2d"), n = c.width = c.height = 256, px = g.createImageData(n, n);
+  for (let i = 0; i < px.data.length; i += 4) { const v = Math.random() + Math.random() - 1, light = v > 0; px.data[i] = light ? 255 : 24; px.data[i + 1] = light ? 252 : 22; px.data[i + 2] = light ? 246 : 20; px.data[i + 3] = Math.abs(v) * (light ? 105 : 92); }
+  g.putImageData(px, 0, 0);
+  const grain = sky.querySelector(".grain").style; grain.backgroundImage = `url(${c.toDataURL()})`; grain.backgroundSize = "230px";
+  return on => runs.forEach(a => on ? a.play() : a.pause());
+})();
+
+// Home page orbit. Returns a function that stops it. "spot" is how far round it is, kept between visits.
+let stopOrbit = null, spot = { turn: 0, spin: 0 };
 function orbit(work) {
   const $ = q => work.querySelector(q), box = $(".orbit"), svg = $("svg"), now = $(".now"), play = $(".play");
-  const still = matchMedia("(prefers-reduced-motion: reduce)"), off = new AbortController(), on = { signal: off.signal };
-  const rest = `<span>Portfolio</span>`;
-  const planets = [...work.querySelectorAll(".planet")].map(el => ({ el, hero: el.querySelector(".hero"), moons: [...el.querySelectorAll(".moon")], open: 0 }));
-  let k = 1, R = 0, lap = 110, path = [], turn = 0, spin = 0, speed = 1, paused = false, active = null, seen = false, raf = 0, last = 0, looked = 0;
-  const lerp = (a, b, t) => a + (b - a) * t;
-  // Equal steps along the ellipse, so projects keep the same distance from each other all the way round.
+  const off = new AbortController(), on = { signal: off.signal }, rest = "<span>Portfolio</span>";
+  const planets = [...work.querySelectorAll(".planet")].map(el => ({ el, hero: el.querySelector(".hero"), moons: [...el.querySelectorAll(".moon")] }));
+  const SPIN = 26; let lap = 70, runs = [], size = "", active = null, seen = true, rate = held ? 0 : 1, raf = 0, last = 0;
+  const lerp = (a, b, t) => a + (b - a) * t, xy = (x, y) => ({ translate: `${x.toFixed(2)}px ${y.toFixed(2)}px` });
+  const keep = () => { if (runs.length) spot = { turn: runs[0].currentTime / 1000 / lap % 1, spin: runs[runs.length - 1].currentTime / 1000 / SPIN % 1 }; };
   const measure = () => {
-    const W = box.clientWidth, H = box.clientHeight; if (!W) return;
-    const phone = W < 600;
-    k = Math.max(Math.min(.5, W / 850), Math.min(1, W / 1240, H / 860)); R = (phone ? 104 : 118) * k; lap = phone ? 80 : 110;
-    const rx = Math.min(560, W / 2 - (phone ? 140 : 166) * k), ry = H / 2 - (phone ? 140 : 160) * k, pts = [[rx, 0]], len = [0], N = 720;
+    const W = box.clientWidth, H = box.clientHeight; if (!W || size === W + "x" + H) return;
+    keep(); size = W + "x" + H; runs.forEach(a => a.cancel()); runs = [];
+    const phone = W < 600, k = Math.max(Math.min(.5, W / 850), Math.min(1, W / 1240, H / 860)), R = (phone ? 104 : 118) * k; lap = phone ? 56 : 70;
+    const rx = Math.min(560, W / 2 - (phone ? 140 : 166) * k), ry = H / 2 - (phone ? 140 : 160) * k;
+    // Equal steps along the ellipse, so projects keep the same distance from each other all the way round.
+    const N = 720, pts = [[rx, 0]], len = [0], path = [];
     for (let i = 1; i <= N; i++) { const a = i / N * 2 * Math.PI, q = [rx * Math.cos(a), ry * Math.sin(a)], o = pts[i - 1]; pts.push(q); len.push(len[i - 1] + Math.hypot(q[0] - o[0], q[1] - o[1])); }
-    path = []; for (let i = 0, j = 0; i < N; i++) { const d = i / N * len[N]; while (len[j + 1] < d) j++; const t = (d - len[j]) / (len[j + 1] - len[j]); path.push([lerp(pts[j][0], pts[j + 1][0], t), lerp(pts[j][1], pts[j + 1][1], t)]); }
+    for (let i = 0, j = 0; i < N; i++) { const d = i / N * len[N]; while (len[j + 1] < d) j++; const t = (d - len[j]) / (len[j + 1] - len[j]); path.push([lerp(pts[j][0], pts[j + 1][0], t), lerp(pts[j][1], pts[j + 1][1], t)]); }
     svg.innerHTML = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${rx}" ry="${ry}"/>`;
-    for (const p of planets) {
-      const size = (el, w, h) => { el.style.width = w + "px"; el.style.height = h + "px"; };
-      size(p.el.querySelector(".hit"), 2 * R, 2 * R); size(p.hero, 150 * k, 150 * k); p.moons.forEach(m => size(m, (phone ? 60 : 70) * k, (phone ? 60 : 70) * k));
-      p.el.querySelector("em").style.top = 72 * k + "px";
-    }
-    draw();
+    const fit = (el, d) => { el.style.width = el.style.height = d + "px"; el.style.margin = `${-d / 2}px`; };
+    planets.forEach((p, i) => {
+      fit(p.el.querySelector(".hit"), 2 * R); fit(p.hero, 150 * k); p.el.querySelector("em").style.top = 72 * k + "px";
+      runs.push(loop(p.el, lap, 180, t => xy(...path[Math.round((t + i / planets.length) * N) % N])));
+    });
+    planets.forEach((p, i) => p.moons.forEach((m, j) => {
+      fit(m, (phone ? 60 : 70) * k);
+      runs.push(loop(m, SPIN, 60, t => { const a = (j / p.moons.length - t) * 2 * Math.PI + i; return xy(R * Math.cos(a), R * Math.sin(a)); }));
+    }));
+    runs.forEach((a, i) => { a.currentTime = i < planets.length ? spot.turn * lap * 1000 : spot.spin * SPIN * 1000; a.playbackRate = rate; if (!seen) a.pause(); });
   };
-  const draw = () => planets.forEach((p, i) => {
-    const f = ((turn + i / planets.length) % 1) * path.length, a = path[Math.floor(f)], b = path[(Math.floor(f) + 1) % path.length], t = f % 1;
-    p.el.style.transform = `translate(${lerp(a[0], b[0], t)}px,${lerp(a[1], b[1], t)}px)`;
-    p.hero.style.transform = `scale(${1 + .1 * p.open})`;
-    p.moons.forEach((m, j) => { const g = (spin + j / p.moons.length) * 2 * Math.PI + i, d = R * (1 + .12 * p.open); m.style.transform = `translate(${d * Math.cos(g)}px,${d * Math.sin(g)}px) scale(${1 + .4 * p.open})`; });
-  });
-  const frame = t => {
-    raf = 0; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
-    const goal = paused || active ? 0 : 1; speed = Math.abs(goal - speed) < .004 ? goal : lerp(speed, goal, 1 - Math.exp(-dt * 6));
-    turn = (turn + dt * speed / lap) % 1; spin = (spin - dt * speed / 36 + 1) % 1;
-    let moving = speed > 0;
-    for (const p of planets) { const o = p === active ? 1 : 0; if (p.open !== o) { p.open = Math.abs(o - p.open) < .004 ? o : lerp(p.open, o, 1 - Math.exp(-dt * 9)); moving = true; } }
-    draw();
-    // Projects passing under the glass bar: have the glass look again, a few times a second.
-    if (moving && t - looked > 120) { const y = box.getBoundingClientRect(); if (y.top < 70 && y.bottom > 0) { looked = t; document.querySelectorAll("header [data-liquid]").forEach(g => g.dispatchEvent(new Event("glass-measure"))); } }
-    if (moving) go();
+  // Ease to a stop, or back to speed.
+  const ease = t => {
+    raf = 0; const goal = held || active ? 0 : 1, dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    rate = Math.abs(goal - rate) < .01 ? goal : lerp(rate, goal, 1 - Math.exp(-dt * 8));
+    runs.forEach(a => a.playbackRate = rate); if (rate !== goal) raf = requestAnimationFrame(ease);
   };
-  const go = () => { if (!raf && seen && !document.hidden) raf = requestAnimationFrame(frame); };
-  const halt = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
-  const wake = () => { if (!raf) last = 0; go(); };
+  const settle = () => { if (!raf) { last = 0; raf = requestAnimationFrame(ease); } };
   const pick = p => {
+    if (active) active.el.classList.remove("open"); if (p) p.el.classList.add("open");
     active = p; planets.forEach(q => q.el.style.zIndex = q === p ? 2 : 1);
-    const at = p ? PROJECTS[planets.indexOf(p)] : null; now.innerHTML = at ? `<span>Semester ${at.sem}</span><span>${esc(at.brief)}</span>` : rest; wake();
+    const at = p ? PROJECTS[planets.indexOf(p)] : null; now.innerHTML = at ? `<span>Semester ${at.sem}</span><span>${esc(at.brief)}</span>` : rest; settle();
   };
-  const pause = v => { paused = held = v; document.documentElement.classList.toggle("still", v); play.textContent = v ? "Play" : "Pause"; wake(); };
   for (const p of planets) {
     p.el.addEventListener("pointerenter", e => e.pointerType === "mouse" && pick(p), on);
     p.el.addEventListener("pointerleave", () => active === p && pick(null), on);
     p.el.addEventListener("focus", () => p.el.matches(":focus-visible") && pick(p), on);
     p.el.addEventListener("blur", () => active === p && pick(null), on);
   }
-  play.addEventListener("click", () => pause(!paused), on);
-  document.addEventListener("visibilitychange", () => document.hidden ? halt() : wake(), on);
-  still.addEventListener("change", () => { if (still.matches) pause(true); }, on);
-  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? wake() : halt(); }); io.observe(box);
+  play.addEventListener("click", () => { held = !held; play.textContent = held ? "Play" : "Pause"; drift(!held); settle(); }, on);
+  const io = new IntersectionObserver(([e]) => { if (seen !== e.isIntersecting) { seen = e.isIntersecting; runs.forEach(a => seen ? a.play() : a.pause()); } }); io.observe(box);
   const ro = new ResizeObserver(measure); ro.observe(box);
-  now.innerHTML = rest; if (held) { speed = 0; pause(true); } measure();
-  return () => { halt(); off.abort(); io.disconnect(); ro.disconnect(); };
+  now.innerHTML = rest; play.textContent = held ? "Play" : "Pause"; measure();
+  return () => { keep(); cancelAnimationFrame(raf); off.abort(); io.disconnect(); ro.disconnect(); runs.forEach(a => a.cancel()); };
 }
-function route() {
-  if (stopOrbit) { stopOrbit(); stopOrbit = null; }
-  const key = location.hash.replace(/^#\/?/, "");
-  const i = PROJECTS.findIndex(p => p.slug === key);
-  app.innerHTML = i >= 0 ? project(i) : home();
-  if (i < 0) stopOrbit = orbit(document.getElementById("work"));
-  document.title = (i >= 0 ? PROJECTS[i].title + " – " : "") + PROFILE.name + " – Architecture Portfolio";
-  // Back and forward return to where the reader was; a new page starts at the top.
-  const seen = history.state && history.state.at;
-  if (!seen) history.replaceState({ at: at = Date.now() }, ""); else at = seen;
-  if (seen && places[at] != null) scrollTo({ top: places[at], behavior: "instant" });
-  else if (key === "about") document.getElementById("about").scrollIntoView({ behavior: "instant" });
-  else scrollTo({ top: 0, behavior: "instant" });
-}
+
+// Pages. The address after # is a project's slug, "about", or nothing for the home page.
+const HOME = "", keyNow = () => location.hash.replace(/^#\/?/, "");
+let page = null; // the project slug on show, or HOME
 let at = 0, places = {};
 try { places = JSON.parse(sessionStorage.places || "{}"); } catch {}
 history.scrollRestoration = "manual";
+const indexOf = slug => PROJECTS.findIndex(p => p.slug === slug);
+const quick = () => held ? "instant" : "smooth";
+// Back and forward return to where the reader was; a new page starts at the top.
+function place(behavior) {
+  const key = keyNow(), seen = history.state && history.state.at;
+  if (!seen) history.replaceState({ at: at = Date.now() }, ""); else at = seen;
+  if (seen && places[at] != null) scrollTo({ top: places[at], behavior });
+  else if (key === "about") document.getElementById("about").scrollIntoView({ behavior });
+  else scrollTo({ top: 0, behavior });
+  shade();
+}
+function route() {
+  if (stopOrbit) { stopOrbit(); stopOrbit = null; }
+  const i = indexOf(keyNow()); page = i >= 0 ? PROJECTS[i].slug : HOME;
+  root.classList.toggle("home", i < 0);
+  app.innerHTML = i >= 0 ? project(i) : home();
+  if (i < 0) stopOrbit = orbit(document.getElementById("work"));
+  document.title = (i >= 0 ? PROJECTS[i].title + " – " : "") + PROFILE.name + " – Architecture Portfolio";
+  place("instant");
+}
+// The background is lightened once text is on screen.
+const shade = () => root.classList.toggle("read", page !== HOME || scrollY > innerHeight * .15);
+addEventListener("scroll", shade, { passive: true });
 addEventListener("scrollend", () => { places[at] = scrollY; try { sessionStorage.places = JSON.stringify(places); } catch {} });
-const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+const bead = slug => { const el = page === HOME && app.querySelector(`.planet[href="#/${slug}"] .hero`); return el && onScreen(el) ? el : null; };
+const opener = () => { const el = page !== HOME && app.querySelector(".wide>img,.sq"); return el && onScreen(el) ? el : null; };
+const onScreen = el => { const b = el.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
+let trip = 0;
 addEventListener("hashchange", () => {
-  if (!document.startViewTransition || calm.matches) return route();
-  const t = document.startViewTransition(route); t.ready.catch(() => {}); t.finished.catch(() => {});
+  const from = page, i = indexOf(keyNow()), to = i >= 0 ? PROJECTS[i].slug : HOME;
+  if (from === to) return place(quick()); // Work and About are on the same page: just scroll
+  const kind = from === HOME ? "open" : to === HOME ? (keyNow() === "about" ? "about" : "close") : i > indexOf(from) ? "next" : "prev";
+  if (held || !document.startViewTransition) { route(); if (!held) app.animate({ opacity: [0, 1] }, 350); return; }
+  const name = el => { if (el) el.style.viewTransitionName = "shot"; return el; };
+  const mine = ++trip; app.querySelectorAll("[style*=view-transition-name]").forEach(el => el.style.viewTransitionName = "");
+  const sheet = document.getElementById("page"), top = () => sheet.getBoundingClientRect().top + "px";
+  const label = (el, on) => { if (el) el.style.viewTransitionName = on ? "tag" : ""; };
+  root.style.setProperty("--was", top());
+  if (kind === "close" && opener()) label(app.querySelector(".tag"), true);
+  const start = kind === "open" ? name(bead(to)) : kind === "close" ? name(opener()) : null;
+  root.dataset.nav = kind;
+  const t = document.startViewTransition(async () => {
+    route(); root.style.setProperty("--is", top()); label(app.querySelector(".tag"), true);
+    const end = kind === "close" ? bead(from) : opener();
+    if (start) name(end);
+    // Give the opening picture a moment to be ready, so it never grows out as a blank.
+    if (end && end.decode) await Promise.race([end.decode().catch(() => {}), new Promise(done => setTimeout(done, 250))]);
+  });
+  t.ready.catch(() => {});
+  t.finished.catch(() => {}).then(() => {
+    if (mine !== trip) return;
+    delete root.dataset.nav; app.querySelectorAll("[style*=view-transition-name]").forEach(el => el.style.viewTransitionName = "");
+    dispatchEvent(new Event("page-settled"));
+  });
 });
 addEventListener("click", e => {
   const a = e.target.closest('a[href^="#/"]'); if (!a) return;
   places[at] = scrollY;
   // A link to the page already open goes back to its start.
-  if (a.hash === (location.hash || "#/")) { e.preventDefault(); (a.hash === "#/about" ? document.getElementById("about") : document.body).scrollIntoView({ behavior: calm.matches ? "instant" : "smooth" }); }
+  if (a.hash === (location.hash || "#/")) { e.preventDefault(); (a.hash === "#/about" ? document.getElementById("about") : document.body).scrollIntoView({ behavior: quick() }); }
 });
-// Fetch a project's opening image as soon as someone points at, focuses or touches its link.
-const fetched = new Set();
-const ahead = e => {
-  const a = e.target.closest && e.target.closest('a[href^="#/"]'), p = a && PROJECTS.find(p => "#/" + p.slug === a.hash);
-  if (p && !fetched.has(p)) { fetched.add(p); new Image().src = src(p.wide || p.hero); }
-};
+// Have opening pictures ready: at once for a link being pointed at or touched, the rest when the page is idle.
+const ready = new Map();
+const fetchOpener = p => { if (!ready.has(p)) { const im = new Image(); im.src = src(p.wide || p.hero); ready.set(p, im); } return ready.get(p); };
+const ahead = e => { const a = e.target.closest && e.target.closest('a[href^="#/"]'), p = a && PROJECTS[indexOf(a.hash.slice(2))]; if (p) fetchOpener(p).decode().catch(() => {}); };
 for (const type of ["pointerover", "focusin", "touchstart"]) addEventListener(type, ahead, { passive: true });
-if (calm.matches) { held = true; document.documentElement.classList.add("still"); }
+addEventListener("load", () => { if (!(navigator.connection && navigator.connection.saveData)) setTimeout(() => PROJECTS.reduce((q, p) => q.then(() => fetchOpener(p).decode().catch(() => {})), Promise.resolve()), 1500); });
 route();
 </script>
 <script src="glass.js" defer></script>
