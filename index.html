@@ -5,34 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meesam Moosa – Architecture Portfolio</title>
 <meta name="description" content="Architecture portfolio of Meesam Moosa, BA Architectural Design, The Maldives National University. Six semesters of design work, 2023–2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1c1c'/%3E%3Cpath d='M9 23V9l7 9 7-9v14' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#fff;--ink:#1c1c1c;--body:#3c3c3c;--grey:#878787;--hair:#464646;--line:#d6d6d6;
+  --paper:#fff;--ink:#1c1c1c;--body:#3c3c3c;--grey:#6b6b6b;--hair:#464646;--line:#d6d6d6;
   --panel:#eeede9;--dark:#222;
   --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --gut:clamp(20px,5vw,72px);
+  --edge:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut))); /* outer edge of the text column */
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--body);font:300 15px/1.8 var(--sans);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
+body{background:var(--paper);color:var(--body);font:400 15px/1.75 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2{text-wrap:balance}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--gut)}
-.caps{font-weight:500;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.caps{font-weight:500;font-size:13px;color:var(--ink)}
+header .caps,.cover .caps{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 .grey{color:var(--grey)}
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px}
 header .pill{pointer-events:auto;height:44px;display:flex;align-items:center;white-space:nowrap}
-header a.pill{padding:0 22px}
+header a.pill{padding:0 20px}
 header a.pill:hover{text-decoration:none}
 nav{padding:0 8px}
-nav a{padding:12px clamp(9px,1.4vw,16px);font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+nav a{padding:12px clamp(8px,1.4vw,16px);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 nav a:hover{text-decoration:none;color:var(--grey)}
 /* liquid glass: this is the look without glass.js; with it, the glass is drawn over these */
 [data-liquid]{position:relative;isolation:isolate}
@@ -43,86 +48,117 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .cover::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
 .cover>div{position:relative}
 .cover h1{font-weight:300;font-size:clamp(36px,6vw,78px);line-height:1.1;letter-spacing:.01em}
-.cover .caps{color:#eee;display:block;margin-top:22px}
+.cover .caps{color:#eee;display:block;margin-top:24px;padding:0 20px}
 .cover .foot{position:absolute;left:0;right:0;bottom:32px;color:#ccc}
 /* titles */
 .sec{padding-top:clamp(72px,10vw,140px)}
 .title{font-weight:300;font-size:clamp(30px,4vw,48px);line-height:1.1;color:var(--ink)}
-.ruled{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:10px 0;font-weight:500;font-size:12px;color:var(--ink);margin-bottom:22px}
+.ruled{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:8px 0;font-weight:500;font-size:13px;color:var(--ink);margin-bottom:24px}
+.ruled+.tbl,.ruled+.colo{border-top:0;margin-top:-24px}
 .cols{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);align-items:start}
-.just{text-align:justify;hyphens:auto}
-.just p+p{margin-top:14px}
+.just{max-width:68ch;text-wrap:pretty}
+.just p+p{margin-top:16px}
 /* works */
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,72px)}
-.work img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:opacity .25s}
+.work .im{display:block;overflow:hidden}
+.work img{width:100%;aspect-ratio:1/1;object-fit:cover;scale:1.02;transition:opacity .18s var(--ease)}
 .work:hover{text-decoration:none}.work:hover img{opacity:.82}
-.work .rw{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--hair);margin-top:18px;padding-top:10px}
-.work b{font-weight:500;font-size:13.5px;color:var(--ink)}
-.work small{display:block;font-size:12px;color:var(--grey)}
+.work .rw{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--hair);margin-top:16px;padding-top:8px}
+.work b{font-weight:500;font-size:14px;color:var(--ink)}
+.work small{display:block;font-size:13px;white-space:nowrap;color:var(--grey)}
+/* orbit: projects circle the name, their drawings circle them. The grid above is its still version */
+.orbit{position:relative;overflow:hidden;height:clamp(640px,94svh,880px);margin-top:24px}
+.orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--line)}
+.orbit .sun{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.orbit .sun b{font-weight:300;font-size:clamp(22px,4.4vw,56px);line-height:1.15;color:var(--ink)}
+.orbit .sun .now{margin-top:12px;font-size:13px;color:var(--grey)}
+.planet{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
+.planet:hover{text-decoration:none}
+.planet:focus-visible{outline:none}
+.planet:focus-visible .hero{outline:2px solid var(--ink);outline-offset:4px}
+.planet i{position:absolute;display:block;translate:-50% -50%;border-radius:50%;background:#fff url("images/web/orbit.jpg") no-repeat;box-shadow:0 0 0 1px rgba(28,28,28,.1),0 10px 24px -8px rgba(28,28,28,.28)}
+/* glass: the bend at the rim is in the picture itself; this is the light on it */
+.planet i::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(ellipse 46% 26% at 34% 15%,rgba(255,255,255,.78),rgba(255,255,255,0) 72%),radial-gradient(circle at 50% 50%,rgba(255,255,255,0) 62%,rgba(255,255,255,.3) 71%),radial-gradient(ellipse 60% 30% at 64% 96%,rgba(255,255,255,.38),rgba(255,255,255,0) 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 1px 2px 3px rgba(255,255,255,.75),inset -2px -5px 10px rgba(28,28,28,.22)}
+.planet .hit{background:none;box-shadow:none}
+.planet .hit::after{content:none}
+.planet .hero{background-size:600% 500%}
+.planet .moon{background-size:600% 500%;will-change:transform}
+.planet em{position:absolute;translate:-50% -50%;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px #fff,0 1px 4px rgba(28,28,28,.14);color:var(--ink);font:500 13px/20px var(--sans);white-space:nowrap}
+.views{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.views button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:500 13px var(--sans);cursor:pointer;transition:border-color .15s var(--ease)}
+.views button:hover{border-color:var(--ink)}
+.views button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#work[data-view=orbit] .works,#work[data-view=grid] .orbit,#work[data-view=grid] .play{display:none}
 /* tables */
 .tbl{border-top:1px solid var(--hair)}
-.tbl>div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
-.tbl .caps{font-size:9.5px;line-height:2.4}
+.tbl>div{display:grid;grid-template-columns:120px 1fr;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tbl a{overflow-wrap:anywhere}
+.tbl a,.colo a{padding:10px 0;margin:-10px 0}
 /* about */
-.about{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(72px,10vw,140px)}
-.about .l{padding:max(84px,clamp(40px,6vw,80px)) var(--gut) clamp(40px,6vw,80px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)))}
-.about .r{background:var(--panel);padding:max(84px,clamp(40px,6vw,80px)) var(--gut) clamp(40px,6vw,80px)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(72px,10vw,140px)}
+.about .l{padding:max(84px,clamp(40px,6vw,80px)) var(--gut) clamp(40px,6vw,80px) var(--edge)}
+.about .r{background:var(--panel);padding:max(84px,clamp(40px,6vw,80px)) var(--edge) clamp(40px,6vw,80px) var(--gut)}
 .about h2{margin-bottom:40px}
-.prof{display:grid;grid-template-columns:minmax(140px,.75fr) 1.25fr;gap:28px;margin-top:40px;align-items:end}
-.prof img{filter:grayscale(1)}
-.row{display:grid;grid-template-columns:176px 1fr;gap:16px;padding:9px 0}
+.prof{display:grid;gap:24px;margin-top:40px}
+.prof img{width:100%;filter:grayscale(1)}
+.row{display:grid;grid-template-columns:176px 1fr;gap:16px;padding:8px 0}
 .row strong{display:block;color:var(--ink);font-weight:500}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .three b{display:block;color:var(--ink);font-weight:500}
 .blk{margin-bottom:36px}
-.btn{display:inline-block;margin-top:8px;padding:13px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+.btn{display:inline-block;margin-top:8px;padding:12px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:14px;transition:background-color .15s var(--ease),scale .15s var(--ease)}
+.btn:active{scale:.98}
 .btn:hover{background:var(--body);color:#fff;text-decoration:none}
 /* closing + colophon */
-.closing{display:grid;grid-template-columns:1fr 1fr}
-.closing .l{background:var(--panel);padding:clamp(48px,7vw,96px) var(--gut)}
-.themes{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:22px 0;margin-top:18px;font-weight:300;font-size:clamp(18px,2vw,24px);line-height:1.7;color:var(--ink)}
-.closing .r{padding:clamp(48px,7vw,96px) var(--gut)}
+.closing{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.closing .l{background:var(--panel);padding:clamp(48px,7vw,96px) var(--gut) clamp(48px,7vw,96px) var(--edge)}
+.themes{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:24px 0;margin-top:16px;font-weight:300;font-size:clamp(18px,2vw,24px);line-height:1.7;color:var(--ink)}
+.closing .r{padding:clamp(48px,7vw,96px) var(--edge) clamp(48px,7vw,96px) var(--gut)}
 .colo{border-top:1px solid var(--hair);margin-bottom:40px;font-size:13px}
-.colo>div{display:grid;grid-template-columns:36px 1.3fr 1.2fr 1fr 44px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.colo>div{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.25fr) 40px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .colo b{font-weight:500;color:var(--ink)}
 /* project page */
 .p-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);padding:calc(60px + clamp(48px,7vw,96px)) 0 0;align-items:start}
-.p-head h1{font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:var(--ink);margin:10px 0 36px}
+.p-head h1{font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:var(--ink);margin:8px 0 36px}
 .p-head .sq{width:100%;aspect-ratio:1/1;object-fit:cover}
-.wide{position:relative}
-.wide img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.wide{position:relative;overflow:hidden}
+.wide img{width:100%;aspect-ratio:2/1;object-fit:cover;scale:1.01}
 .wide .tag{position:absolute;left:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));bottom:clamp(16px,3vw,40px);color:var(--ink);padding:clamp(16px,2.2vw,28px) clamp(20px,2.6vw,36px)}
-.wide .tag h1{font-weight:300;font-size:clamp(26px,3.6vw,46px);line-height:1.15;margin-top:6px}
+.wide .tag h1{font-weight:300;font-size:clamp(28px,3.6vw,48px);line-height:1.15;margin-top:4px}
 .intro{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding-top:clamp(48px,7vw,96px)}
 .block{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding:clamp(56px,7vw,96px) 0 0}
-.block h2{font-weight:500;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);padding-top:6px}
+.block h2{font-weight:300;font-size:clamp(24px,2.2vw,28px);line-height:1.2;color:var(--ink)}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
 .gal figure.w{grid-column:1/-1}
 .gal figure.m{grid-column:1/-1;justify-self:center;width:100%;max-width:900px}
-.gal img{width:100%;background:#fff}
-figcaption{font-size:11.5px;color:var(--grey);margin-top:10px}
-figcaption span{color:var(--ink);font-weight:500;margin-right:10px}
+.gal img{width:100%}
+figcaption{font-size:13px;line-height:1.55;color:var(--grey);margin-top:12px}
+figcaption span{color:var(--ink);font-weight:500;margin-right:8px}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(72px,9vw,120px);border-top:1px solid var(--hair)}
-.pn a{padding:26px 0 64px}
+.pn a{padding:24px 0 64px}
 .pn a:last-child{text-align:right}
 .pn a:hover{text-decoration:none}
 .pn b{display:block;font-weight:300;font-size:clamp(20px,2.6vw,30px);color:var(--ink);margin-top:4px}
 .pn a:hover b{color:var(--grey)}
 .note{border-left:1px solid var(--ink);padding:4px 0 4px 16px;margin-top:20px;font-size:13px;color:var(--grey)}
-footer{border-top:1px solid var(--line);color:var(--grey);font-size:12px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
-@media (max-width:1240px){.about{grid-template-columns:1fr}.about .l{padding-left:var(--gut)}}
+footer{border-top:1px solid var(--line);color:var(--grey);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+@media (max-width:1240px){.about{grid-template-columns:1fr}.prof{grid-template-columns:minmax(200px,1fr) 2fr;align-items:end}}
 @media (max-width:900px){
   .cols,.about,.closing,.p-head,.intro,.block{grid-template-columns:1fr}
   .works{grid-template-columns:1fr 1fr}
-  .about .l{padding-left:var(--gut)}
   .gal{grid-template-columns:1fr}
   .colo>div{grid-template-columns:30px 1fr 1fr}
   .colo>div>:nth-child(4),.colo>div>:nth-child(5){display:none}
 }
-@media (max-width:700px){.prof{grid-template-columns:1fr}.tbl a{overflow-wrap:anywhere}}
+@media (max-width:700px){.prof{grid-template-columns:1fr}}
 @media (max-width:560px){.works,.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}
-  header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:42px}header a.pill{padding:0 15px}header .pill,nav a{letter-spacing:.14em;font-size:10px}nav{padding:0 5px}nav a{padding:12px 9px}}
+  header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:44px}header .pill,nav a{letter-spacing:.1em}header a.pill{padding:0 14px}nav{padding:0 4px}.planet em{font-size:11px;line-height:16px;padding:2px 6px}.orbit .sun b span{display:block}.orbit .sun .now{max-width:96px;margin:8px auto 0;font-size:12px;line-height:1.4}nav a{padding:12px 8px}.cover .caps{letter-spacing:.12em}}
+/* page change: a short fade */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease)}
+header{view-transition-name:bar}
 </style>
 </head>
 <body>
@@ -145,6 +181,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
    EDIT HERE — all text and images live in PROFILE and PROJECTS below.
    Images go in images/web/. To add an image to a project, add
    ["file name without .jpg", "caption", true-if-full-width] to a section.
+   "moons" is how many small pictures circle the project on the home page;
+   they are all in one file, images/web/orbit.jpg (a column per project).
    Projects with a "wide" image open with a full-width hero; others use "hero".
    ===================================================================== */
 const PROFILE = {
@@ -172,7 +210,7 @@ const PROFILE = {
 };
 
 const PROJECTS = [
-  { slug: "the-odyssey", sem: "I", n: "01", year: "2023", title: "The Odyssey", hero: "s1_hero",
+  { slug: "the-odyssey", sem: "I", n: "01", year: "2023", title: "The Odyssey", hero: "s1_hero", moons: 3,
     location: "Malé, Maldives", brief: "Client House Design", type: "Individual project",
     desc: ["A residential proposal tailored to the spatial and lifestyle requirements of a selected client — professional footballer Cristiano Ronaldo.",
            "The design explores high-performance living, site-specific orientation and private retreats, balancing expansive public zones with secured private sanctuaries."],
@@ -183,7 +221,7 @@ const PROJECTS = [
         imgs: [["s1_site", "Site analysis", true]] },
       { h: "Drawings", imgs: [["s1_plans", "Plans and elevations"], ["s1_secaxo", "Sectional isometric — rooftop, gym and living levels"], ["s1_section", "Section with activity"], ["s1_iso", "Isometric"]] }
     ] },
-  { slug: "harmonious-heights", sem: "II", n: "02", year: "2023", title: "Harmonious Heights", hero: "s2_hero",
+  { slug: "harmonious-heights", sem: "II", n: "02", year: "2023", title: "Harmonious Heights", hero: "s2_hero", moons: 3,
     location: "K. Kaashidhoo, Maldives", brief: "Client House Design", type: "Individual project",
     desc: ["A designed hideout for the given client, Beyoncé, prioritising serenity, rejuvenation and the choreographed management of stress.",
            "The project interprets well-being as a spatial journey, using dynamic elements and intentional spatial traversal as a canvas to orchestrate moments of self-care."],
@@ -192,7 +230,7 @@ const PROJECTS = [
         imgs: [["s2_site", "Site analysis — sun path, wind and existing trees", true], ["s2_dev", "Massing development", true]] },
       { h: "Drawings", imgs: [["s2_plans", "Plans and elevations", true], ["s2_section", "Section", true], ["s2_axo", "Axonometric — ramp, terrace and rooftop yoga"], ["s2_persp", "Perspective — ramp and glass balustrades"]] }
     ] },
-  { slug: "wayward-connections", sem: "III", n: "03", year: "2025", title: "Wayward Connections", hero: "s3_hero",
+  { slug: "wayward-connections", sem: "III", n: "03", year: "2025", title: "Wayward Connections", hero: "s3_hero", moons: 3,
     location: "Maafannu, Malé", brief: "Zero-lot mixed-use", type: "Individual project",
     desc: ["A macro analysis of Malé identifies key urban challenges in the built environment.",
            "Focusing on the district of Maafannu, the study explores the interplay between urban form, interior–exterior connections, microclimate controls and building façades to propose targeted spatial interventions that improve urban amenity and quality of life."],
@@ -201,7 +239,7 @@ const PROJECTS = [
         imgs: [["s3_concept", "Concept — from overwhelm to release", true],["s3_form", "Form derivation", true], ["s3_zoning", "Spatial zoning and structural system", true]] },
       { h: "Drawings", imgs: [["s3_ground", "Ground floor — print shop and garden"], ["s3_plans", "Upper floors — café, wellness and homes"], ["s3_secaxo", "Sectional axonometric"], ["s3_longsec", "Long section"], ["s3_axoelev", "Axonometric elevation"]] }
     ] },
-  { slug: "sensory-tapestry", sem: "IV", n: "04", year: "2025", title: "Sensory Tapestry", hero: "s4_hero", wide: "s4_cover",
+  { slug: "sensory-tapestry", sem: "IV", n: "04", year: "2025", title: "Sensory Tapestry", hero: "s4_hero", moons: 4, wide: "s4_cover",
     location: "N. Kendhikulhudhoo", brief: "Homestay guesthouse", type: "Individual project",
     desc: ["In a tourism culture that prioritises speed over depth, visitors rarely stop long enough to absorb a place. This homestay asks guests to slow down, engage and connect — the building is conceived as a microcosm of the island.",
            "The lower ground floor introduces its cultural and historical layers, the upper floor its natural qualities, and a courtyard and shared open kitchen carry the communal spirit of island life."],
@@ -211,7 +249,7 @@ const PROJECTS = [
       { h: "Drawings", imgs: [["s4_plan_g", "Ground floor"], ["s4_plan_1", "First floor"], ["s4_elev_f", "Front elevation"], ["s4_plan_r", "Roof plan"], ["s4_sec_a", "Section through the guest rooms — sea breeze moving through every room", true], ["s4_sec_b", "Sectional perspective — the concave roof and courtyard life"], ["s4_street2", "Arriving from the street"], ["s4_courtyard", "The shared courtyard kitchen and dining", "m"], ["s4_exploded", "Exploded isometric structure", true]] },
       { h: "Final Model", imgs: [["s4_model_1", "Final model"], ["s4_model_2", "Final model — courtyard"]] }
     ] },
-  { slug: "open-by-design", sem: "V", n: "05", year: "2026", title: "Open By Design", hero: "s5_hero", wide: "s5_cover",
+  { slug: "open-by-design", sem: "V", n: "05", year: "2026", title: "Open By Design", hero: "s5_hero", moons: 3, wide: "s5_cover",
     location: "Guraidhoo lagoon", brief: "Floating settlement", type: "Individual project",
     desc: ["The murals on Guraidhoo’s older houses were painted because someone had something to say and a wall in front of them. That impulse has not disappeared — it has been passed over by the pace of work, pre-made goods and homes with no space for expression.",
            "This floating settlement organises domestic space so that making and living are the same activity. The lagoon makes this possible."],
@@ -220,7 +258,7 @@ const PROJECTS = [
         imgs: [["s5_continuity", "Concept — continuity"], ["s5_systems", "Design systems"], ["s5_masterplan", "Masterplan", true], ["s5_sitemap", "Site — Guraidhoo"], ["s5_zoning", "Masterplan zoning"], ["s5_cluster_model", "Cluster model"], ["s5_models", "Cluster scale model"], ["s5_prototype", "Dwelling prototype"]] },
       { h: "Drawings", imgs: [["s5_section", "Sectional perspective", true], ["s5_exploded", "Exploded pictorial"], ["s5_ventilation", "Cross-ventilation"], ["s5_interior", "Shared dining and studio"], ["s5_bedroom", "Bedroom with folding wall"], ["s5_lagoon", "Cluster on the lagoon", true]] }
     ] },
-  { slug: "dichotomy", sem: "VI", n: "06", year: "2026", title: "Dichotomy", hero: "s6_hero", wide: "s6_cover",
+  { slug: "dichotomy", sem: "VI", n: "06", year: "2026", title: "Dichotomy", hero: "s6_hero", moons: 4, wide: "s6_cover",
     location: "Hiyaa Vehi, Hulhumalé", brief: "High-density mixed housing", type: "Individual building, group masterplan",
     desc: ["Design high-density mixed housing within the Hiyaa Vehi group masterplan in Hulhumalé: temporary homes for students alongside permanent family homes, with a public floor that helps pay for them.",
            "The tower answers the immense scale of its surroundings with a disciplined grid, but refuses to stand as a solid wall. Five timber-clad bars hang from heavy concrete cores, pulled apart so the mass dissolves into stepped terraces, sky pockets and shaded walkways. The result is high-density living that does not feel heavy, but light and open in everything it holds."],
@@ -242,6 +280,28 @@ const PROJECTS = [
 
 const app = document.getElementById("app");
 const src = n => `images/web/${n}.jpg`;
+// Width, height and average colour of each image, so the page keeps its space while it loads.
+// Optional: an image that is not listed still works.
+const SIZES = {
+ profile:[880,912,"6d6d6d"], s1_dev:[1800,1051,"f4f5f4"], s1_form:[1800,424,"ebebeb"], s1_hero:[1800,1800,"929290"], s1_iso:[1230,1694,"fafafa"],
+ s1_plans:[1681,1800,"f4f4f4"], s1_secaxo:[1192,1658,"f1f1f1"], s1_section:[1545,1468,"f0f0f0"], s1_site:[1800,1215,"d1d1d1"], s2_axo:[1800,1283,"f8f8f8"],
+ s2_dev:[1800,773,"fbfbfb"], s2_hero:[1800,1800,"d9d9d9"], s2_persp:[1800,1070,"f7f7f7"], s2_plans:[1500,1340,"f7f7f7"], s2_section:[1800,736,"fafafa"],
+ s2_site:[1800,860,"e6e6e6"], s3_axoelev:[970,1717,"d3d1c9"], s3_concept:[1800,360,"80807f"], s3_form:[1800,326,"f7f7f7"], s3_ground:[1800,1339,"dddddd"],
+ s3_hero:[1800,1800,"4b4743"], s3_longsec:[1782,1423,"b0b0b0"], s3_plans:[1800,1505,"cecece"], s3_secaxo:[1583,1635,"bababa"], s3_zoning:[1800,1297,"e9e8e8"],
+ s4_courtyard:[2000,1500,"c0c4c3"], s4_cover:[2000,1125,"b5b7b2"], s4_elev_f:[1800,1265,"d8d9d9"], s4_exploded:[1800,542,"c2c2c1"], s4_formder:[1800,398,"ececec"],
+ s4_hero:[1800,1792,"cad0cf"], s4_model_1:[1800,1446,"dadad9"], s4_model_2:[1800,1154,"cccccb"], s4_model_final:[1460,1093,"dadad8"], s4_model_roof:[855,1009,"dad9d7"],
+ s4_model_touch:[1009,1075,"dbdcd9"], s4_plan_1:[883,1760,"dadadb"], s4_plan_g:[882,1760,"ebebeb"], s4_plan_r:[882,1760,"d7d7d8"], s4_radius:[587,565,"b6b8b9"],
+ s4_sec_a:[2000,1100,"919190"], s4_sec_b:[2000,1500,"d1d1cf"], s4_site:[1201,840,"cdcccc"], s4_street2:[2000,1329,"e1e1de"], s5_bedroom:[1166,824,"77726e"],
+ s5_cluster_model:[611,507,"bab8b4"], s5_continuity:[835,793,"eeeeee"], s5_cover:[2000,1125,"a2a29e"], s5_exploded:[1516,1800,"e5e5e5"], s5_hero:[1800,1791,"a7aeab"],
+ s5_interior:[1343,780,"7d7872"], s5_lagoon:[2000,1125,"a2a29e"], s5_masterplan:[1800,1039,"9b9c9d"], s5_models:[879,471,"adaca9"], s5_prototype:[707,561,"acadae"],
+ s5_section:[1800,1107,"abacac"], s5_sitemap:[1218,976,"e6e7e8"], s5_systems:[983,800,"eff0f0"], s5_ventilation:[928,622,"c0c0c0"], s5_zoning:[1052,1074,"eeeeed"],
+ s6_aerialgl:[2000,1031,"b1ac9e"], s6_cover:[2000,1436,"9a927d"], s6_det:[1800,1503,"edeceb"], s6_evo:[1435,1800,"f1f1f1"], s6_hero:[1400,1400,"8a8a77"],
+ s6_home:[1744,1155,"7c6856"], s6_mp:[1800,901,"f5f5f5"], s6_p0:[1744,813,"b4b8ad"], s6_p1:[1744,813,"dcdcdb"], s6_p2:[1744,813,"b4b6ad"],
+ s6_parti:[1800,1591,"f4f4f4"], s6_prec:[1800,834,"f1f0f1"], s6_prog:[1800,1416,"d1d7df"], s6_road:[1800,973,"8f8875"], s6_secp:[1800,723,"b0a79a"],
+ s6_secs:[1800,606,"8c8a85"], s6_site:[1744,1078,"e0e1e2"], s6_solar:[1800,1348,"eee1d4"], s6_sub:[1800,1001,"eaecf0"], s6_tech:[1800,1691,"edece6"],
+ s6_unitsd:[1093,1800,"dcd9d5"], s6_vent:[1800,1348,"b4c2c3"], s6_walk:[1744,1149,"9b8e7c"]
+};
+const dim = n => SIZES[n] ? `width="${SIZES[n][0]}" height="${SIZES[n][1]}" style="background-color:#${SIZES[n][2]}"` : "";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const metaTable = p => `<div class="tbl">
   <div><span class="caps">Year</span><span>${p.year} · Semester ${p.sem}</span></div>
@@ -257,14 +317,19 @@ function home() {
     <span class="caps">${P.name} &nbsp;·&nbsp; ${P.role}</span>
   </div><span class="caps foot">BA Architectural Design &nbsp;·&nbsp; 2023 — 2026</span></section>
 
-  <section class="sec wrap" id="work">
-    <div class="cols"><h2 class="title">Selected Works</h2>
-      <div><div class="ruled">Foreword.</div><p class="just">Six semesters of design work, arranged in the order it was made: from client-centred houses, through dense urban mixed-use and an island homestay, to a floating lagoon settlement and high-density housing.</p></div></div>
-    <div class="works">
-      ${PROJECTS.map(p => `<a class="work" href="#/${p.slug}">
-        <img src="${src(p.hero)}" alt="${esc(p.title)}" loading="lazy">
-        <div class="rw"><b>${p.n}&nbsp;&nbsp; ${esc(p.title)}</b><small>Semester ${p.sem} · ${p.year}</small></div></a>`).join("")}
+  <section class="sec" id="work" data-view="grid">
+    <div class="wrap"><div class="cols"><h2 class="title">Selected Works</h2>
+      <div><div class="ruled">Foreword.</div><p class="just">Six semesters of design work, arranged in the order it was made: from client-centred houses, through dense urban mixed-use and an island homestay, to a floating lagoon settlement and high-density housing.</p></div></div></div>
+    <div class="orbit"><svg aria-hidden="true"></svg>
+      <div class="sun"><b>${P.name.split(" ").map(w => `<span>${w}</span>`).join(" ")}</b><span class="now" aria-hidden="true"></span></div>
+      ${PROJECTS.map((p, i) => `<a class="planet" href="#/${p.slug}" aria-label="${esc(p.title)}, Semester ${p.sem}, ${p.year}"><i class="hit"></i><i class="hero" style="background-position:${i * 20}% 0"></i>${Array.from({ length: p.moons }, (_, j) => `<i class="moon" style="background-position:${i * 20}% ${(j + 1) * 25}%"></i>`).join("")}<em aria-hidden="true">${esc(p.title)}</em></a>`).join("")}
     </div>
+    <div class="wrap"><div class="works">
+      ${PROJECTS.map(p => `<a class="work" href="#/${p.slug}">
+        <span class="im"><img src="${src(p.hero)}" ${dim(p.hero)} alt="${esc(p.title)}" loading="lazy"></span>
+        <div class="rw"><b>${p.n}&nbsp;&nbsp; ${esc(p.title)}</b><small>Semester ${p.sem} · ${p.year}</small></div></a>`).join("")}
+    </div></div>
+    <div class="views"><button type="button" class="play">Pause</button><button type="button" class="swap">Orbit view</button></div>
   </section>
   ${aboutBlock()}
   <section class="closing">
@@ -288,7 +353,7 @@ function aboutBlock() {
       <h2 class="title">About</h2>
       <div class="ruled">Profile.</div>
       <div class="just">${P.profile.map(t => `<p>${t}</p>`).join("")}</div>
-      <div class="prof"><img src="${src("profile")}" alt="Portrait of ${P.name}">
+      <div class="prof"><img src="${src("profile")}" ${dim("profile")} alt="Portrait of ${P.name}">
         <div class="tbl">
           <div><span class="caps">Name</span><span>${P.name}</span></div>
           <div><span class="caps">Email</span><a href="mailto:${P.email}">${P.email}</a></div>
@@ -309,14 +374,14 @@ function aboutBlock() {
 function project(i) {
   const p = PROJECTS[i], prev = PROJECTS[i - 1], next = PROJECTS[i + 1];
   let f = 0;
-  const fig = ([n, c, wide]) => `<figure${wide === "m" ? ' class="m"' : wide ? ' class="w"' : ""}><img src="${src(n)}" alt="${esc(c)}" loading="lazy"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
+  const fig = ([n, c, wide]) => `<figure${wide === "m" ? ' class="m"' : wide ? ' class="w"' : ""}><img src="${src(n)}" ${dim(n)} alt="${esc(c)}" loading="lazy"><figcaption><span>Fig. ${p.n.replace(/^0/, "")}.${++f}</span>${esc(c)}</figcaption></figure>`;
   const text = `<div><div class="ruled">Description.</div><div class="just">${p.desc.map(t => `<p>${t}</p>`).join("")}</div>
       ${p.note ? `<p class="note">${p.note}</p>` : ""}</div>`;
   const head = p.wide
-    ? `<div class="wide"><img src="${src(p.wide)}" alt="${esc(p.title)}"><div class="tag" data-liquid="card"><span class="caps">Semester ${p.sem} · ${p.year}</span><h1>${esc(p.title)}</h1></div></div>
+    ? `<div class="wide"><img src="${src(p.wide)}" ${dim(p.wide)} alt="${esc(p.title)}"><div class="tag" data-liquid="card"><span class="caps">Semester ${p.sem} · ${p.year}</span><h1>${esc(p.title)}</h1></div></div>
        <div class="wrap"><div class="intro"><div>${metaTable(p)}</div>${text}</div>`
     : `<div class="wrap"><div class="p-head"><div><span class="caps grey">Semester ${p.sem}</span><h1>${esc(p.title)}</h1>${text}<div style="margin-top:36px">${metaTable(p)}</div></div>
-       <img class="sq" src="${src(p.hero)}" alt="${esc(p.title)}"></div>`;
+       <img class="sq" src="${src(p.hero)}" ${dim(p.hero)} alt="${esc(p.title)}"></div>`;
   return `${head}
       ${p.sections.map(s => `<section class="block"><h2>${s.h}</h2><div>${s.t ? `<p class="just">${s.t}</p>` : ""}</div></section>
         <div class="gal">${s.imgs.map(fig).join("")}</div>`).join("")}
@@ -326,14 +391,107 @@ function project(i) {
       </div>
     </div>`;
 }
+// Home page orbit. Returns a function that stops it.
+let stopOrbit = null, chosenView = null;
+function orbit(work) {
+  const $ = q => work.querySelector(q), box = $(".orbit"), svg = $("svg"), now = $(".now"), play = $(".play"), swap = $(".swap");
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), off = new AbortController(), on = { signal: off.signal };
+  const rest = `${PROJECTS.length} projects, ${PROJECTS[0].year} — ${PROJECTS[PROJECTS.length - 1].year}`;
+  const planets = [...work.querySelectorAll(".planet")].map(el => ({ el, hero: el.querySelector(".hero"), moons: [...el.querySelectorAll(".moon")], open: 0 }));
+  let k = 1, R = 0, path = [], turn = 0, spin = 0, speed = 1, paused = false, active = null, seen = false, raf = 0, last = 0, looked = 0;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  // Equal steps along the ellipse, so projects keep the same distance from each other all the way round.
+  const measure = () => {
+    const W = box.clientWidth, H = box.clientHeight; if (!W) return;
+    k = Math.max(.5, Math.min(1, W / 1240, H / 860)); R = 118 * k;
+    const rx = Math.min(560, W / 2 - (W < 600 ? 59 : 166 * k)), ry = H / 2 - 184 * k, pts = [[rx, 0]], len = [0], N = 720;
+    for (let i = 1; i <= N; i++) { const a = i / N * 2 * Math.PI, q = [rx * Math.cos(a), ry * Math.sin(a)], o = pts[i - 1]; pts.push(q); len.push(len[i - 1] + Math.hypot(q[0] - o[0], q[1] - o[1])); }
+    path = []; for (let i = 0, j = 0; i < N; i++) { const d = i / N * len[N]; while (len[j + 1] < d) j++; const t = (d - len[j]) / (len[j + 1] - len[j]); path.push([lerp(pts[j][0], pts[j + 1][0], t), lerp(pts[j][1], pts[j + 1][1], t)]); }
+    svg.innerHTML = `<ellipse cx="${W / 2}" cy="${H / 2}" rx="${rx}" ry="${ry}"/>`;
+    for (const p of planets) {
+      const size = (el, w, h) => { el.style.width = w + "px"; el.style.height = h + "px"; };
+      size(p.el.querySelector(".hit"), 2 * R, 2 * R); size(p.hero, 150 * k, 150 * k); p.moons.forEach(m => size(m, 70 * k, 70 * k));
+      p.el.querySelector("em").style.top = 72 * k + "px";
+    }
+    draw();
+  };
+  const draw = () => planets.forEach((p, i) => {
+    const f = ((turn + i / planets.length) % 1) * path.length, a = path[Math.floor(f)], b = path[(Math.floor(f) + 1) % path.length], t = f % 1;
+    p.el.style.transform = `translate(${lerp(a[0], b[0], t)}px,${lerp(a[1], b[1], t)}px)`;
+    p.hero.style.transform = `scale(${1 + .1 * p.open})`;
+    p.moons.forEach((m, j) => { const g = (spin + j / p.moons.length) * 2 * Math.PI + i, d = R * (1 + .12 * p.open); m.style.transform = `translate(${d * Math.cos(g)}px,${d * Math.sin(g)}px) scale(${1 + .4 * p.open})`; });
+  });
+  const frame = t => {
+    raf = 0; const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+    const goal = paused || active ? 0 : 1; speed = Math.abs(goal - speed) < .004 ? goal : lerp(speed, goal, 1 - Math.exp(-dt * 6));
+    turn = (turn + dt * speed / 110) % 1; spin = (spin - dt * speed / 36 + 1) % 1;
+    let moving = speed > 0;
+    for (const p of planets) { const o = p === active ? 1 : 0; if (p.open !== o) { p.open = Math.abs(o - p.open) < .004 ? o : lerp(p.open, o, 1 - Math.exp(-dt * 9)); moving = true; } }
+    draw();
+    // Projects passing under the glass bar: have the glass look again, a few times a second.
+    if (moving && t - looked > 120) { const y = box.getBoundingClientRect(); if (y.top < 70 && y.bottom > 0) { looked = t; document.querySelectorAll("header [data-liquid]").forEach(g => g.dispatchEvent(new Event("glass-measure"))); } }
+    if (moving) go();
+  };
+  const go = () => { if (!raf && seen && !document.hidden && work.dataset.view === "orbit") raf = requestAnimationFrame(frame); };
+  const halt = () => { cancelAnimationFrame(raf); raf = 0; last = 0; };
+  const wake = () => { if (!raf) last = 0; go(); };
+  const pick = p => {
+    active = p; planets.forEach(q => q.el.style.zIndex = q === p ? 2 : 1);
+    const at = p ? PROJECTS[planets.indexOf(p)] : null; now.textContent = at ? `Semester ${at.sem} · ${at.brief}` : rest; wake();
+  };
+  const show = view => { work.dataset.view = view; swap.textContent = view === "orbit" ? "Grid view" : "Orbit view"; halt(); if (view === "orbit") { measure(); wake(); } };
+  const pause = v => { paused = v; play.textContent = v ? "Play" : "Pause"; wake(); };
+  for (const p of planets) {
+    p.el.addEventListener("pointerenter", e => e.pointerType === "mouse" && pick(p), on);
+    p.el.addEventListener("pointerleave", () => active === p && pick(null), on);
+    p.el.addEventListener("focus", () => p.el.matches(":focus-visible") && pick(p), on);
+    p.el.addEventListener("blur", () => active === p && pick(null), on);
+  }
+  play.addEventListener("click", () => pause(!paused), on);
+  swap.addEventListener("click", () => { chosenView = work.dataset.view === "orbit" ? "grid" : "orbit"; show(chosenView); }, on);
+  document.addEventListener("visibilitychange", () => document.hidden ? halt() : wake(), on);
+  still.addEventListener("change", () => { if (still.matches) { pause(true); show("grid"); } }, on);
+  const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? wake() : halt(); }); io.observe(box);
+  const ro = new ResizeObserver(() => work.dataset.view === "orbit" && measure()); ro.observe(box);
+  now.textContent = rest; if (still.matches) pause(true); show(chosenView || (still.matches ? "grid" : "orbit"));
+  return () => { halt(); off.abort(); io.disconnect(); ro.disconnect(); };
+}
 function route() {
+  if (stopOrbit) { stopOrbit(); stopOrbit = null; }
   const key = location.hash.replace(/^#\/?/, "");
   const i = PROJECTS.findIndex(p => p.slug === key);
   app.innerHTML = i >= 0 ? project(i) : home();
+  if (i < 0) stopOrbit = orbit(document.getElementById("work"));
   document.title = (i >= 0 ? PROJECTS[i].title + " – " : "") + PROFILE.name + " – Architecture Portfolio";
-  if (key === "about") document.getElementById("about").scrollIntoView(); else window.scrollTo(0, 0);
+  // Back and forward return to where the reader was; a new page starts at the top.
+  const seen = history.state && history.state.at;
+  if (!seen) history.replaceState({ at: at = Date.now() }, ""); else at = seen;
+  if (seen && places[at] != null) scrollTo({ top: places[at], behavior: "instant" });
+  else if (key === "about") document.getElementById("about").scrollIntoView({ behavior: "instant" });
+  else scrollTo({ top: 0, behavior: "instant" });
 }
-addEventListener("hashchange", route);
+let at = 0, places = {};
+try { places = JSON.parse(sessionStorage.places || "{}"); } catch {}
+history.scrollRestoration = "manual";
+addEventListener("scrollend", () => { places[at] = scrollY; try { sessionStorage.places = JSON.stringify(places); } catch {} });
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+addEventListener("hashchange", () => {
+  if (!document.startViewTransition || calm.matches) return route();
+  const t = document.startViewTransition(route); t.ready.catch(() => {}); t.finished.catch(() => {});
+});
+addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#/"]'); if (!a) return;
+  places[at] = scrollY;
+  // A link to the page already open goes back to its start.
+  if (a.hash === (location.hash || "#/")) { e.preventDefault(); (a.hash === "#/about" ? document.getElementById("about") : document.body).scrollIntoView({ behavior: calm.matches ? "instant" : "smooth" }); }
+});
+// Fetch a project's opening image as soon as someone points at, focuses or touches its link.
+const fetched = new Set();
+const ahead = e => {
+  const a = e.target.closest && e.target.closest('a[href^="#/"]'), p = a && PROJECTS.find(p => "#/" + p.slug === a.hash);
+  if (p && !fetched.has(p)) { fetched.add(p); new Image().src = src(p.wide || p.hero); }
+};
+for (const type of ["pointerover", "focusin", "touchstart"]) addEventListener(type, ahead, { passive: true });
 route();
 </script>
 <script src="glass.js" defer></script>
