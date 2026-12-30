@@ -26,11 +26,18 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .caps{font-weight:500;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
 .grey{color:var(--grey)}
 /* header */
-header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-nav{display:flex;gap:clamp(16px,3vw,36px)}
-nav a{font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+header{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:16px}
+header .pill{pointer-events:auto;height:44px;display:flex;align-items:center;white-space:nowrap}
+header a.pill{padding:0 22px}
+header a.pill:hover{text-decoration:none}
+nav{padding:0 8px}
+nav a{padding:12px clamp(9px,1.4vw,16px);font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
 nav a:hover{text-decoration:none;color:var(--grey)}
+/* liquid glass: this is the look without glass.js; with it, the glass is drawn over these */
+[data-liquid]{position:relative;isolation:isolate}
+[data-liquid=control]{border-radius:999px;color:var(--ink);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+[data-liquid=card]{border-radius:26px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 /* cover */
 .cover{position:relative;min-height:min(88vh,860px);display:grid;place-items:center;text-align:center;color:#fff;background:#111 center/cover no-repeat}
 .cover::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
@@ -58,8 +65,8 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .tbl .caps{font-size:9.5px;line-height:2.4}
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(72px,10vw,140px)}
-.about .l{padding:clamp(40px,6vw,80px) var(--gut) clamp(40px,6vw,80px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)))}
-.about .r{background:var(--panel);padding:clamp(40px,6vw,80px) var(--gut)}
+.about .l{padding:max(84px,clamp(40px,6vw,80px)) var(--gut) clamp(40px,6vw,80px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)))}
+.about .r{background:var(--panel);padding:max(84px,clamp(40px,6vw,80px)) var(--gut) clamp(40px,6vw,80px)}
 .about h2{margin-bottom:40px}
 .prof{display:grid;grid-template-columns:minmax(140px,.75fr) 1.25fr;gap:28px;margin-top:40px;align-items:end}
 .prof img{filter:grayscale(1)}
@@ -68,8 +75,8 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .three b{display:block;color:var(--ink);font-weight:500}
 .blk{margin-bottom:36px}
-.btn{display:inline-block;margin-top:8px;padding:13px 22px;border:1px solid var(--ink);color:var(--ink);font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
-.btn:hover{background:var(--ink);color:#fff;text-decoration:none}
+.btn{display:inline-block;margin-top:8px;padding:13px 26px;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase}
+.btn:hover{background:var(--body);color:#fff;text-decoration:none}
 /* closing + colophon */
 .closing{display:grid;grid-template-columns:1fr 1fr}
 .closing .l{background:var(--panel);padding:clamp(48px,7vw,96px) var(--gut)}
@@ -79,13 +86,12 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .colo>div{display:grid;grid-template-columns:36px 1.3fr 1.2fr 1fr 44px;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .colo b{font-weight:500;color:var(--ink)}
 /* project page */
-.p-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);padding:clamp(48px,7vw,96px) 0 0;align-items:start}
+.p-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);padding:calc(60px + clamp(48px,7vw,96px)) 0 0;align-items:start}
 .p-head h1{font-weight:300;font-size:clamp(32px,4.4vw,56px);line-height:1.1;color:var(--ink);margin:10px 0 36px}
 .p-head .sq{width:100%;aspect-ratio:1/1;object-fit:cover}
 .wide{position:relative}
 .wide img{width:100%;aspect-ratio:2/1;object-fit:cover}
-.wide .tag{position:absolute;left:0;bottom:0;background:var(--dark);color:#fff;padding:clamp(18px,3vw,36px) var(--gut);min-width:min(520px,80%)}
-.wide .tag .caps{color:#bbb}
+.wide .tag{position:absolute;left:max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));bottom:clamp(16px,3vw,40px);color:var(--ink);padding:clamp(16px,2.2vw,28px) clamp(20px,2.6vw,36px)}
 .wide .tag h1{font-weight:300;font-size:clamp(26px,3.6vw,46px);line-height:1.15;margin-top:6px}
 .intro{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding-top:clamp(48px,7vw,96px)}
 .block{display:grid;grid-template-columns:1fr 2fr;gap:clamp(24px,5vw,72px);padding:clamp(56px,7vw,96px) 0 0}
@@ -114,13 +120,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .colo>div{grid-template-columns:30px 1fr 1fr}
   .colo>div>:nth-child(4),.colo>div>:nth-child(5){display:none}
 }
-@media (max-width:560px){.works,.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}}
+@media (max-width:700px){.prof{grid-template-columns:1fr}.tbl a{overflow-wrap:anywhere}}
+@media (max-width:560px){.works,.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}
+  header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:42px}header a.pill{padding:0 15px}header .pill,nav a{letter-spacing:.14em;font-size:10px}nav{padding:0 5px}nav a{padding:12px 9px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="caps" href="#/">Meesam Moosa</a>
-  <nav aria-label="Main">
+  <a class="caps pill" data-liquid="control" href="#/">Meesam Moosa</a>
+  <nav class="pill" data-liquid="control" aria-label="Main">
     <a href="#/">Work</a>
     <a href="#/about">About</a>
     <a href="Meesam_Moosa_CV.pdf" download>CV</a>
@@ -305,7 +313,7 @@ function project(i) {
   const text = `<div><div class="ruled">Description.</div><div class="just">${p.desc.map(t => `<p>${t}</p>`).join("")}</div>
       ${p.note ? `<p class="note">${p.note}</p>` : ""}</div>`;
   const head = p.wide
-    ? `<div class="wide"><img src="${src(p.wide)}" alt="${esc(p.title)}"><div class="tag"><span class="caps">Semester ${p.sem} · ${p.year}</span><h1>${esc(p.title)}</h1></div></div>
+    ? `<div class="wide"><img src="${src(p.wide)}" alt="${esc(p.title)}"><div class="tag" data-liquid="card"><span class="caps">Semester ${p.sem} · ${p.year}</span><h1>${esc(p.title)}</h1></div></div>
        <div class="wrap"><div class="intro"><div>${metaTable(p)}</div>${text}</div>`
     : `<div class="wrap"><div class="p-head"><div><span class="caps grey">Semester ${p.sem}</span><h1>${esc(p.title)}</h1>${text}<div style="margin-top:36px">${metaTable(p)}</div></div>
        <img class="sq" src="${src(p.hero)}" alt="${esc(p.title)}"></div>`;
@@ -328,5 +336,6 @@ function route() {
 addEventListener("hashchange", route);
 route();
 </script>
+<script src="glass.js" defer></script>
 </body>
 </html>
