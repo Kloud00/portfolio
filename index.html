@@ -21,12 +21,17 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{color:var(--body);font:400 15px/1.75 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-/* background: grainy gradients in white, stone and charcoal. --grain is a small tile of speckle, --grain-soft the same behind text */
+/* background: grainy gradients in white, stone and charcoal that drift slowly; Pause stops them (html.still). --grain is a small tile of speckle, --grain-soft the same behind text */
 :root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -.68 2.6 0 0 0 -.7 2.6 0 0 0 -.74 0 0 0 0 .15'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='2.6 0 0 0 -.68 2.6 0 0 0 -.7 2.6 0 0 0 -.74 0 0 0 0 .07'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)'/%3E%3C/svg%3E")}
 html{background:#eae8e3}
-body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-2;pointer-events:none;
-  background:var(--grain-soft),radial-gradient(75% 60% at 12% 18%,#fbfaf8,rgba(251,250,248,0)),radial-gradient(80% 65% at 100% 62%,#d8d1c6,rgba(216,209,198,0)),radial-gradient(70% 50% at 20% 100%,#ddd8ce,rgba(221,216,206,0)),#eae8e3}
+body::before,body::after{content:"";position:fixed;z-index:-2;pointer-events:none}
+body::before{inset:-20vmax;
+  background:radial-gradient(60% 50% at 25% 28%,#fbfaf8,rgba(251,250,248,0)),radial-gradient(60% 50% at 82% 60%,#d8d1c6,rgba(216,209,198,0)),radial-gradient(55% 42% at 28% 84%,#ddd8ce,rgba(221,216,206,0)),#eae8e3;
+  animation:drift-page 40s ease-in-out infinite alternate}
+body::after{inset:0;height:100lvh;background:var(--grain-soft)}
+@keyframes drift-page{from{transform:translate(-8vmax,-5vmax)}to{transform:translate(8vmax,6vmax) scale(1.1)}}
+.still body::before,.still .sky i{animation-play-state:paused!important}
 img{display:block;max-width:100%;height:auto}
 h1,h2{text-wrap:balance}
 a{color:inherit;text-decoration:none}
@@ -59,16 +64,22 @@ nav a:hover{text-decoration:none;color:var(--grey)}
 .just p+p{margin-top:16px}
 /* orbit: opens the page. Projects circle the name, their drawings circle them */
 #work{position:relative;overflow:clip;min-height:100svh;padding-top:72px;display:flex;flex-direction:column}
-#work::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:var(--grain),radial-gradient(48% 56% at 50% 50%,rgba(250,249,247,.95) 30%,rgba(250,249,247,0)),radial-gradient(72% 78% at 0% 0%,#1c1c1c,rgba(52,50,47,.86) 28%,rgba(134,124,111,.5) 62%,rgba(190,180,166,0)),radial-gradient(76% 74% at 100% 88%,#2a2927,rgba(74,71,66,.8) 30%,rgba(158,147,132,.45) 64%,rgba(190,180,166,0)),linear-gradient(200deg,#faf8f4,#d6cfc3);
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(200deg,#faf8f4,#d6cfc3);
   -webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.sky i{position:absolute;width:150%;height:150%;will-change:transform}
+.sky i:nth-child(1){left:-75%;top:-75%;background:radial-gradient(closest-side,#1c1c1c,rgba(52,50,47,.86) 28%,rgba(134,124,111,.5) 62%,rgba(190,180,166,0));animation:drift-a 26s ease-in-out infinite alternate}
+.sky i:nth-child(2){right:-75%;bottom:-63%;background:radial-gradient(closest-side,#2a2927,rgba(74,71,66,.8) 30%,rgba(158,147,132,.45) 64%,rgba(190,180,166,0));animation:drift-b 32s ease-in-out infinite alternate}
+.sky i:nth-child(3){left:-50%;top:55%;height:90%;background:radial-gradient(closest-side,rgba(255,254,251,.9),rgba(255,254,251,0));animation:drift-c 22s ease-in-out infinite alternate}
+.sky::after{content:"";position:absolute;inset:0;background:var(--grain),radial-gradient(48% 56% at 50% 50%,rgba(250,249,247,.95) 30%,rgba(250,249,247,0))}
+@keyframes drift-a{from{transform:translate(-4%,-6%)}50%{transform:translate(18%,-2%) scale(1.08)}to{transform:translate(2%,20%) scale(.96)}}
+@keyframes drift-b{from{transform:translate(5%,4%)}50%{transform:translate(-4%,-24%) scale(1.05)}to{transform:translate(-20%,0) scale(.95)}}
+@keyframes drift-c{from{transform:translate(-10%,0)}to{transform:translate(45%,-18%)}}
 .orbit{position:relative;flex:1;min-height:500px;max-height:900px}
 .orbit svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(28,28,28,.28)}
 .orbit .sun{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
 .orbit .sun h1{font-weight:300;font-size:clamp(22px,4.4vw,56px);line-height:1.15;color:var(--ink)}
-.orbit .sun .now{margin-top:12px;min-height:48px;font-size:14px;line-height:24px;color:var(--body)}
+.orbit .sun .now{margin-top:12px;height:24px;font-size:16px;line-height:24px;color:var(--body)}
 .orbit .now>span{display:block}
-.orbit .now i{font-style:normal}.orbit .now span span{white-space:nowrap}
 .planet{position:absolute;left:50%;top:50%;width:0;height:0;will-change:transform}
 .planet:hover{text-decoration:none}
 .planet:focus-visible{outline:none}
@@ -150,7 +161,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 }
 @media (max-width:700px){.prof{grid-template-columns:1fr}}
 @media (max-width:560px){.three,.prof{grid-template-columns:1fr}.row,.tbl>div{grid-template-columns:1fr;gap:0}.wide img{aspect-ratio:4/3}
-  header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:44px}header .pill,nav a{letter-spacing:.1em}header a.pill{padding:0 14px}nav{padding:0 4px}.planet em{width:max-content;max-width:88px;white-space:normal;text-wrap:balance;text-align:center;font-size:11px;line-height:14px;padding:2px 6px;border-radius:12px}.orbit .sun h1 span{display:block}.orbit .sun .now{max-width:104px;margin:8px auto 0;font-size:12px;line-height:16px}.orbit .now span+span{margin-top:4px}.orbit .now i{display:none}.orbit .now span span{display:block}nav a{padding:12px 8px}}
+  header .wrap{gap:8px;padding-left:12px;padding-right:12px}header .pill{height:44px}header .pill,nav a{letter-spacing:.1em}header a.pill{padding:0 14px}nav{padding:0 4px}.planet em{width:max-content;max-width:88px;white-space:normal;text-wrap:balance;text-align:center;font-size:11px;line-height:14px;padding:2px 6px;border-radius:12px}.orbit .sun h1 span{display:block}.orbit .sun .now{max-width:104px;margin:8px auto 0;font-size:14px;line-height:20px}nav a{padding:12px 8px}}
 @media (max-width:340px){header .wrap{gap:4px;padding-left:8px;padding-right:8px}header a.pill{padding:0 10px}nav a{padding:12px 6px}}
 /* page change: a short fade */
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:var(--ease)}
@@ -308,7 +319,7 @@ const metaTable = p => `<div class="tbl">
 function home() {
   const P = PROFILE;
   return `
-  <section id="work">
+  <section id="work"><div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="orbit"><svg aria-hidden="true"></svg>
       <div class="sun"><h1>${P.name.split(" ").map(w => `<span>${w}</span>`).join(" ")}</h1><div class="now"></div></div>
       ${PROJECTS.map((p, i) => `<a class="planet" href="#/${p.slug}" aria-label="${esc(p.title)}, Semester ${p.sem}, ${p.year}"><i class="hit"></i><i class="hero" style="background-position:${i * 20}% 0"></i>${Array.from({ length: p.moons }, (_, j) => `<i class="moon" style="background-position:${i * 20}% ${(j + 1) * 25}%"></i>`).join("")}<em aria-hidden="true">${esc(p.title)}</em></a>`).join("")}
@@ -378,12 +389,11 @@ function project(i) {
     </div>`;
 }
 // Home page orbit. Returns a function that stops it.
-let stopOrbit = null;
+let stopOrbit = null, held = false;
 function orbit(work) {
   const $ = q => work.querySelector(q), box = $(".orbit"), svg = $("svg"), now = $(".now"), play = $(".play");
   const still = matchMedia("(prefers-reduced-motion: reduce)"), off = new AbortController(), on = { signal: off.signal };
-  const years = `${PROJECTS[0].year} — ${PROJECTS[PROJECTS.length - 1].year}`;
-  const rest = `<span>${PROFILE.role}</span><span>BA Architectural Design<i> · </i><span>${years}</span></span>`;
+  const rest = `<span>Portfolio</span>`;
   const planets = [...work.querySelectorAll(".planet")].map(el => ({ el, hero: el.querySelector(".hero"), moons: [...el.querySelectorAll(".moon")], open: 0 }));
   let k = 1, R = 0, lap = 110, path = [], turn = 0, spin = 0, speed = 1, paused = false, active = null, seen = false, raf = 0, last = 0, looked = 0;
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -427,7 +437,7 @@ function orbit(work) {
     active = p; planets.forEach(q => q.el.style.zIndex = q === p ? 2 : 1);
     const at = p ? PROJECTS[planets.indexOf(p)] : null; now.innerHTML = at ? `<span>Semester ${at.sem}</span><span>${esc(at.brief)}</span>` : rest; wake();
   };
-  const pause = v => { paused = v; play.textContent = v ? "Play" : "Pause"; wake(); };
+  const pause = v => { paused = held = v; document.documentElement.classList.toggle("still", v); play.textContent = v ? "Play" : "Pause"; wake(); };
   for (const p of planets) {
     p.el.addEventListener("pointerenter", e => e.pointerType === "mouse" && pick(p), on);
     p.el.addEventListener("pointerleave", () => active === p && pick(null), on);
@@ -439,7 +449,7 @@ function orbit(work) {
   still.addEventListener("change", () => { if (still.matches) pause(true); }, on);
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? wake() : halt(); }); io.observe(box);
   const ro = new ResizeObserver(measure); ro.observe(box);
-  now.innerHTML = rest; if (still.matches) { speed = 0; pause(true); } measure();
+  now.innerHTML = rest; if (held) { speed = 0; pause(true); } measure();
   return () => { halt(); off.abort(); io.disconnect(); ro.disconnect(); };
 }
 function route() {
@@ -478,6 +488,7 @@ const ahead = e => {
   if (p && !fetched.has(p)) { fetched.add(p); new Image().src = src(p.wide || p.hero); }
 };
 for (const type of ["pointerover", "focusin", "touchstart"]) addEventListener(type, ahead, { passive: true });
+if (calm.matches) { held = true; document.documentElement.classList.add("still"); }
 route();
 </script>
 <script src="glass.js" defer></script>
